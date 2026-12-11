@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191612">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore The Country Bumpkin's vinyl collection and choose your next Gift & Spin album request.">
+
+<title>Gift & Spin | The Country Bumpkin</title>
+
+<style>
+:root {
+  --bg: #141210;
+  --panel: #211c17;
+  --border: #493829;
+  --accent: #dda468;
+  --text: #f0e6d8;
+  --muted: #b3a08c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--accent);
+}
+
+header {
+  padding: 28px 20px 48px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #523722 0%, transparent 75%),
+    linear-gradient(180deg, #211a14, #141210);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.record-logo {
+  position: relative;
+  width: 94px;
+  height: 94px;
+  margin: 30px auto 20px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #222 0px,
+    #222 3px,
+    #333 4px,
+    #222 5px
+  );
+  border: 2px solid #6b5037;
+  box-shadow: 0 8px 30px #0008;
+}
+
+.record-logo::before {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.record-logo::after {
+  content: "";
+  position: absolute;
+  inset: 43px;
+  border-radius: 50%;
+  background: #141210;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(46px, 10vw, 90px);
+  letter-spacing: -2px;
+  color: var(--accent);
+  margin: 0;
+  font-weight: normal;
+}
+
+.tagline {
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.stream-link {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid #8e6442;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.stream-link:hover {
+  background: #4b3220;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 24px;
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+.step {
+  padding: 22px;
+  text-align: center;
+}
+
+.step + .step {
+  border-left: 1px solid var(--border);
+}
+
+.step-number {
+  font-family: Georgia, serif;
+  color: var(--accent);
+  font-size: 26px;
+}
+
+.step h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-heading {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  margin: 0 0 20px;
+  color: var(--accent);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+}
+
+input, select, button {
+  min-width: 0;
+  padding: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #38291e;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#status {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+#collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 20px;
+}
+
+.album-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, border-color .2s;
+}
+
+.album-card:hover {
+  transform: translateY(-3px);
+  border-color: #8e6442;
+}
+
+.artwork {
+  position: relative;
+  aspect-ratio: 1;
+  background: #2e251c;
+  overflow: hidden;
+}
+
+.artwork-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  color: #ad8051;
+}
+
+.artwork img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-id {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 6px 9px;
+  background: #141210e8;
+  color: var(--accent);
+  border: 1px solid #ffffff22;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.album-info {
+  padding: 17px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-title {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.artist {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.genre {
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 12px 0 18px;
+}
+
+.request-button {
+  width: 100%;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: bold;
+  background: #35271c;
+  border-color: #795436;
+  color: var(--accent);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #33261b;
+  color: var(--text);
+  border: 1px solid var(--accent);
+  padding: 15px 22px;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px #0008;
+  z-index: 100;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-brand {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 16px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #search {
+    grid-column: 1 / -1;
+  }
+
+  #refresh {
+    grid-column: 1 / -1;
+  }
+
+  .instructions {
+    grid-template-columns: 1fr;
+  }
+
+  .step + .step {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  #collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .album-info {
+    padding: 12px;
+  }
+
+  .album-title {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .album-card:hover {
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    The Country Bumpkin Presents
+  </div>
+
+  <div class="record-logo" aria-hidden="true"></div>
+
+  <h1>Gift &amp; Spin</h1>
+
+  <p class="tagline">
+    Your gifts. Your choice. Our soundtrack.
+  </p>
+
+  <a class="stream-link"
+     href="https://www.twitch.tv/the_countrybumpkin"
+     target="_blank"
+     rel="noopener noreferrer">
+    Join the stream
+  </a>
+</header>
+
+<main>
+
+  <section class="instructions" aria-label="How it works">
+
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Gift</h3>
+      <p>
+        Gift subscriptions to earn points.
+        Use !credits in Twitch chat to check your balance.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Pick a record</h3>
+      <p>
+        Explore the collection and copy the request
+        command for your favorite album.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Enjoy the spin</h3>
+      <p>
+        Paste the command into Twitch chat.
+        Accepted requests join the playback queue.
+      </p>
+    </div>
+
+  </section>
+
+  <h2 class="section-heading">The Record Collection</h2>
+
+  <div class="filters">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search albums, artists or IDs..."
+      aria-label="Search records"
+      autocomplete="off">
+
+    <select id="genre" aria-label="Filter by genre">
+      <option value="">All genres</option>
+    </select>
+
+    <select id="sort" aria-label="Sort records">
+      <option value="artist">Artist A–Z</option>
+      <option value="album">Album A–Z</option>
+      <option value="newest">Highest album ID</option>
+      <option value="id">Lowest album ID</option>
+    </select>
+
+    <button id="refresh" type="button">
+      Refresh
+    </button>
+
+  </div>
+
+  <div id="status" role="status">
+    Loading the record collection...
+  </div>
+
+  <section
+    id="collection"
+    aria-label="Available records">
+  </section>
+
+</main>
+
+<div id="toast" role="status" hidden></div>
+
+<footer>
+  <div class="footer-brand">Gift &amp; Spin</div>
+
+  <p>The Country Bumpkin's Vinyl Collection</p>
+
+  <p>
+    Good records. Good company. Good times.
+  </p>
+
+  <a href="https://www.twitch.tv/the_countrybumpkin"
+     target="_blank"
+     rel="noopener noreferrer">
+    Find me on Twitch
+  </a>
+
+  <p>Est. 2026</p>
+</footer>
+
+<script>
+"use strict";
+
+const CATALOGUE_URL =
+  "https://opensheet.elk.sh/1WCgLECSjoCFpk2lNJ-zAfU9kuZGmmu0LF0XoWE8RZ8M/Sheet1";
+
+const byId = id => document.getElementById(id);
+
+let records = [];
+let loading = false;
+let loaded = false;
+let toastTimer;
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+
+  const toast = byId("toast");
+
+  toast.textContent = message;
+  toast.hidden = false;
+
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3500);
+}
+
+async function copyRequest(id) {
+  const command = "!request " + id;
+
+  try {
+    await navigator.clipboard.writeText(command);
+
+    showToast(
+      "Copied " + command + " — paste it into Twitch chat!"
+    );
+
+  } catch {
+    window.prompt(
+      "Copy this command into Twitch chat:",
+      command
+    );
+  }
+}
+
+function safeArtwork(value) {
+  try {
+    const url = new URL(String(value || ""));
+
+    if (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password
+    ) {
+      return url.href;
+    }
+
+  } catch {
+  }
+
+  return "";
+}
+
+function createAlbumCard(record) {
+  const card = document.createElement("article");
+  card.className = "album-card";
+
+  const artwork = document.createElement("div");
+  artwork.className = "artwork";
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "artwork-placeholder";
+  placeholder.textContent = "♫";
+  placeholder.setAttribute("aria-hidden", "true");
+
+  artwork.appendChild(placeholder);
+
+  if (record.artwork) {
+    const image = document.createElement("img");
+
+    image.alt = record.album + " album cover";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
+
+    image.onerror = () => image.remove();
+    image.src = record.artwork;
+
+    artwork.appendChild(image);
+  }
+
+  const id = document.createElement("span");
+  id.className = "album-id";
+  id.textContent = "#" + record.id;
+
+  artwork.appendChild(id);
+
+  const info = document.createElement("div");
+  info.className = "album-info";
+
+  const title = document.createElement("h3");
+  title.className = "album-title";
+  title.textContent = record.album;
+
+  const artist = document.createElement("div");
+  artist.className = "artist";
+  artist.textContent = record.artist;
+
+  const genre = document.createElement("div");
+  genre.className = "genre";
+  genre.textContent = record.genre || "Uncategorized";
+
+  const request = document.createElement("button");
+
+  request.type = "button";
+  request.className = "request-button";
+  request.textContent = "Copy !request " + record.id;
+
+  request.setAttribute(
+    "aria-label",
+    "Copy request command for " + record.album
+  );
+
+  request.onclick = () => copyRequest(record.id);
+
+  info.append(title, artist, genre, request);
+  card.append(artwork, info);
+
+  return card;
+}
+
+function updateGenres() {
+  const select = byId("genre");
+  const previous = select.value;
+
+  select.replaceChildren(
+    new Option("All genres", "")
+  );
+
+  const genres = [...new Set(
+    records.map(record => record.genre).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b));
+
+  for (const genre of genres) {
+    select.add(new Option(genre, genre));
+  }
+
+  if (genres.includes(previous)) {
+    select.value = previous;
+  }
+}
+
+function render() {
+  if (!loaded) return;
+
+  const query = byId("search")
+    .value.trim().toLowerCase();
+
+  const selectedGenre = byId("genre").value;
+  const sort = byId("sort").value;
+
+  const matches = records.filter(record => {
+    const text = [
+      record.id,
+      "#" + record.id,
+      record.artist,
+      record.album,
+      record.genre
+    ].join(" ").toLowerCase();
+
+    return (
+      text.includes(query) &&
+      (!selectedGenre || record.genre === selectedGenre)
+    );
+  });
+
+  matches.sort((a, b) => {
+    switch (sort) {
+      case "album":
+        return a.album.localeCompare(b.album);
+
+      case "newest":
+        return b.id - a.id;
+
+      case "id":
+        return a.id - b.id;
+
+      default:
+        return a.artist.localeCompare(b.artist) ||
+          a.album.localeCompare(b.album);
+    }
+  });
+
+  byId("status").textContent =
+    matches.length + " of " +
+    records.length + " records";
+
+  const collection = byId("collection");
+  collection.replaceChildren();
+
+  if (!matches.length) {
+    const empty = document.createElement("div");
+
+    empty.className = "empty";
+    empty.textContent = "No matching records found.";
+
+    collection.appendChild(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  for (const record of matches) {
+    fragment.appendChild(createAlbumCard(record));
+  }
+
+  collection.appendChild(fragment);
+}
+
+async function loadCatalogue() {
+  if (loading) return;
+
+  loading = true;
+  loaded = false;
+
+  byId("refresh").disabled = true;
+  byId("collection").replaceChildren();
+  byId("status").textContent = "Loading the collection...";
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    12000
+  );
+
+  try {
+    const response = await fetch(CATALOGUE_URL, {
+      cache: "no-store",
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error("Catalogue unavailable");
+    }
+
+    const rows = await response.json();
+
+    if (!Array.isArray(rows)) {
+      throw new Error("Invalid catalogue response");
+    }
+
+    const updated = [];
+    const ids = new Set();
+
+    for (const row of rows) {
+      const id = Number(row.ID);
+      const artist = String(row.Artist || "").trim();
+      const album = String(row.Album || "").trim();
+
+      if (
+        !Number.isSafeInteger(id) ||
+        id <= 0 ||
+        !artist ||
+        !album
+      ) {
+        continue;
+      }
+
+      if (ids.has(id)) {
+        throw new Error("Duplicate album ID");
+      }
+
+      ids.add(id);
+
+      updated.push({
+        id,
+        artist,
+        album,
+        genre: String(row.Genre || "").trim(),
+        artwork: safeArtwork(row.Artwork)
+      });
+    }
+
+    records = updated;
+    loaded = true;
+
+    updateGenres();
+    render();
+
+  } catch {
+    records = [];
+
+    byId("collection").replaceChildren();
+
+    byId("status").textContent =
+      "The collection is temporarily unavailable. " +
+      "Please try refreshing.";
+
+  } finally {
+    clearTimeout(timeout);
+
+    loading = false;
+    byId("refresh").disabled = false;
+  }
+}
+
+byId("search").addEventListener("input", render);
+byId("genre").addEventListener("change", render);
+byId("sort").addEventListener("change", render);
+byId("refresh").addEventListener("click", loadCatalogue);
+
+loadCatalogue();
+</script>
+
+</body>
+</html>
