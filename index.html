@@ -609,7 +609,17 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
  .rank-row .record-price{font-size:12px;overflow-wrap:anywhere}
 }
 </style>
-</head>
+<style>
+#home-favorites{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home-favorites .album-card{border-color:#a16e44}
+@media(max-width:680px){
+ #home-favorites{grid-template-columns:1fr}
+ #home-favorites .album-card{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center}
+ #home-favorites .album-info{min-width:0;overflow-wrap:anywhere;padding:12px}
+ #home-favorites .artwork{border-radius:6px}
+ #home-favorites .request-button{font-size:13px;padding:9px 4px}
+}
+</style></head>
 
 <body>
 
@@ -652,6 +662,10 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 </section>
 <section id="album-page" aria-label="Album details" tabindex="-1" hidden></section>
 <section id="home-page" aria-label="Home" hidden>
+  <section class="home-section" id="favorite-section" aria-labelledby="favorite-heading" hidden>
+    <div class="home-section-head"><div><p class="home-eyebrow">On repeat</p><h2 class="home-heading" id="favorite-heading">Bumpkin's Current Favorites</h2></div></div>
+    <div id="home-favorites" class="home-grid"></div>
+  </section>
   <section class="home-section" aria-labelledby="acquired-heading">
     <div class="home-section-head">
       <div><p class="home-eyebrow">Fresh from the collection</p><h2 id="acquired-heading" class="home-heading">Recently Acquired</h2><p class="home-lead">The newest additions to the record shelf. Explore them, request one, or find something unexpected.</p></div>
@@ -1098,6 +1112,7 @@ async function loadCatalogue() {
       seconds:Number.isSafeInteger(row.RuntimeSeconds)&&row.RuntimeSeconds>0?row.RuntimeSeconds:null,
       tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
         pressing: String(row.Pressing??"").trim(),
+        favorite: [1,2,3].includes(row.FavoriteOrder)?row.FavoriteOrder:0,
         recent: Number(row.RecentOrder) || 0,
         artwork: safeArtwork(row.Artwork)
       });
@@ -1678,6 +1693,9 @@ function renderPlayed(){
   section.hidden=false;
 }
 function renderHome(){
+ const picks=[1,2,3].map(n=>records.find(r=>r.favorite===n)).filter(Boolean);
+ byId('favorite-section').hidden=!picks.length;
+ byId('home-favorites').replaceChildren(...picks.map(createAlbumCard));
   renderPlayed();
   renderCommunity();
   const out=byId('home-new');out.replaceChildren();
