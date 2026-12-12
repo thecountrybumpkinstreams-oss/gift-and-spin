@@ -1,5 +1,8 @@
 [
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "d94c0db18e7c3d82bacf29d6a36ea515090af6168bb9ad840a855afa0852d4e5",
         "ID":  1,
         "Artist":  "B.J. Thomas",
         "Album":  "Greatest Hits, Vol. 1",
@@ -11,6 +14,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  2746,
+        "Credits":  3,
+        "PriceKey":  "56974df87a1c39651d089c3bd1de89e9d093532ecd888830e91b74ade36d8fc7",
         "ID":  2,
         "Artist":  "Blood, Sweat \u0026 Tears",
         "Album":  "Blood, Sweat \u0026 Tears",
@@ -22,6 +28,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "047c6ef7ce400dabd57dfc8d1cb38ef50d5afb8c0bd27a6694d69dc49cbdec2c",
         "ID":  3,
         "Artist":  "Blood, Sweat \u0026 Tears",
         "Album":  "Greatest Hits",
@@ -33,6 +42,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "eb3f1666068ffc17467836626a1ebaa5eb2032fa40b4e503a873b46423bf4d3a",
         "ID":  4,
         "Artist":  "Blue October",
         "Album":  "This Is What I Live For",
@@ -44,6 +56,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  926,
+        "Credits":  1,
+        "PriceKey":  "d6185ae7f32fb1826f2984d8fcbc56706fe7c8dd2d82d52877c2672765c77361",
         "ID":  6,
         "Artist":  "Briston Maroney",
         "Album":  "Indiana",
@@ -55,6 +70,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  1968,
+        "Credits":  3,
+        "PriceKey":  "585cca7e88f6a7a128c56f77b29b69eae333d207a6af49cca375bd5552588ef0",
         "ID":  7,
         "Artist":  "Buffalo Springfield",
         "Album":  "Buffalo Springfield Again",
@@ -66,6 +84,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  1914,
+        "Credits":  3,
+        "PriceKey":  "dadd1905369caa93880529f33c2a71fd40cd934539ff2796bd04836e099c9d48",
         "ID":  8,
         "Artist":  "Charles Manson",
         "Album":  "Lie: The Love and Terror Cult",
@@ -77,6 +98,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  3676,
+        "Credits":  5,
+        "PriceKey":  "4e6ee0d23670df777fd114e956f52793c2a46e573afb49136c2dfcef2586809f",
         "ID":  9,
         "Artist":  "Connie Francis",
         "Album":  "The Very Best of Connie Francis",
@@ -88,6 +112,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "34edd8579fd4212804487bc860285c9d840f2674938425de861f17bab94fc36c",
         "ID":  10,
         "Artist":  "Counting Crows",
         "Album":  "August and Everything After",
@@ -99,6 +126,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "b1abe83cf18a04409f9d75c31ea10bf645935c60319fb9eaf812004aa7573f0b",
         "ID":  11,
         "Artist":  "Creedence Clearwater Revival",
         "Album":  "Live in Europe",
@@ -110,6 +140,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "beb5e7b2b04b5e076870dd6deee692c2890b747e404c4644495f62d2213a4380",
         "ID":  12,
         "Artist":  "Édith Piaf",
         "Album":  "Je Ne Regrette Rien",
@@ -121,6 +154,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "a0d450b8137fc0865cb12c7baaab3777b1e8c46a0d9135f40753005601e1f3dc",
         "ID":  13,
         "Artist":  "Electric Light Orchestra",
         "Album":  "ELO\u0027s Greatest Hits",
@@ -132,6 +168,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "8575f37250ee9a1e498b7de6900dc0ab7954401c0916db441ea7284ad7efec35",
         "ID":  14,
         "Artist":  "Elvis Presley",
         "Album":  "Blue Hawaii",
@@ -143,6 +182,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "3f2009409172c7e7ef8a1533d3f1901cf663fc6c1ed803b126fac0a4a0fec456",
         "ID":  15,
         "Artist":  "Glen Campbell",
         "Album":  "The Best of Glen Campbell",
@@ -154,6 +196,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "77b53afb13cdc94cb9efc2773364f6b4db77ab3c2e07b9d5e385990caea081cb",
         "ID":  16,
         "Artist":  "John Williams",
         "Album":  "Star Wars — Original Soundtrack",
@@ -165,6 +210,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  4116,
+        "Credits":  5,
+        "PriceKey":  "9870596c80363675a8ecdfca19c4a41edd80597711f20a65cd2c2c8989c2805a",
         "ID":  17,
         "Artist":  "Kanye West",
         "Album":  "My Beautiful Dark Twisted Fantasy",
@@ -176,6 +224,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "0f5bb966e66aa2d58b663a480ad43fe44248405fcf6e64a53786b6b097a60eeb",
         "ID":  18,
         "Artist":  "Mr. Bungle",
         "Album":  "Disco Volante",
@@ -187,6 +238,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  2199,
+        "Credits":  3,
+        "PriceKey":  "287f996f16775a385ca1b2a27a9134c2c870fe81430c5b074a8f5e360fedb045",
         "ID":  19,
         "Artist":  "Pearl Jam",
         "Album":  "Backspacer",
@@ -198,6 +252,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "1755130874a10297a7730229db4c9ecc7a8096f1e586004a54c1b91ee02f312c",
         "ID":  20,
         "Artist":  "Primus",
         "Album":  "Animals Should Not Try to Act Like People",
@@ -209,6 +266,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "41c4b12745005ec3cf91e601440a6f7cea883fca2ce796e039021ad78adec919",
         "ID":  21,
         "Artist":  "Rufus",
         "Album":  "Rags to Rufus",
@@ -220,6 +280,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "c864b02c2afc67d7d7ad53e915ddadf76a91fdb14846587ec2cbd26bdbc46a7f",
         "ID":  22,
         "Artist":  "Stevie Wonder",
         "Album":  "Down to Earth",
@@ -231,6 +294,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "2cc55d72725151160b28d8df0a8c695d483f0324478899a85761cdb02e6865be",
         "ID":  23,
         "Artist":  "Stevie Wonder",
         "Album":  "Original Musiquarium I",
@@ -242,6 +308,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  2388,
+        "Credits":  3,
+        "PriceKey":  "73442eb6aa7dbf5ec258892270d002d4b8c2dcf677e8fb21905648811a327842",
         "ID":  24,
         "Artist":  "The Mothers of Invention",
         "Album":  "Weasels Ripped My Flesh",
@@ -253,6 +322,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "be02cff154e96ae39496914ddcde24b7c2070ad7e1a2483f52686aa9693f43ad",
         "ID":  25,
         "Artist":  "The Platters",
         "Album":  "The Golden Memories of the Platters",
@@ -264,6 +336,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "3ea9665e6d4d4d152e58291f09421ebcc260c8438aa5f6ed71472e05da3b554e",
         "ID":  26,
         "Artist":  "Tyler Childers",
         "Album":  "Live on Red Barn Radio I \u0026 II",
@@ -275,6 +350,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "d643134cef969b934868e856e04c13b8a4cebe5063e9ec1082078b669603f5be",
         "ID":  27,
         "Artist":  "Vince Gill",
         "Album":  "When I Call Your Name",
@@ -286,6 +364,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "a8c9817eab808f046f3faf03123cb78f3cf6828b59f58d8a51e5bba93a73e092",
         "ID":  28,
         "Artist":  "Webb Pierce",
         "Album":  "Golden Hits Volume I",
@@ -297,6 +378,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "30d48a4949f6f15f39f88c05095e1b5f15c7b65bce74dc7ea542219dc9ddf755",
         "ID":  29,
         "Artist":  "Willie Nelson",
         "Album":  "Band of Brothers",
@@ -308,6 +392,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "ab283a4e4ef3321a63ab7392bb4f3cc4e84175e972ff7abc8886f8299cfbfc4d",
         "ID":  30,
         "Artist":  "Justin Bieber",
         "Album":  "SWAG",
@@ -319,6 +406,9 @@
         "RecentOrder":  0
     },
     {
+        "RuntimeSeconds":  null,
+        "Credits":  null,
+        "PriceKey":  "2006f1f6ed833dac26f066130d4894e19a031483a03e2f80d7dcb440ea8ddb80",
         "ID":  31,
         "Artist":  "SZA",
         "Album":  "SOS",
