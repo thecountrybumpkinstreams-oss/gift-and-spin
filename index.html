@@ -588,6 +588,26 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 .played-label{display:block;text-transform:uppercase;color:var(--accent);font-size:10px;letter-spacing:1.4px;font-weight:bold;margin:0 0 6px}
 #played-section .home-caption{margin:12px 0 0}
 @media(max-width:740px){.played-list{grid-template-columns:minmax(0,1fr)}.played-link{grid-template-columns:66px minmax(0,1fr) auto;gap:12px}.played-link .album-title{font-size:18px}}
+
+.credit-filter{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.credit-filter label{font:21px Georgia,serif;color:var(--text);margin-right:4px}
+#budget3{width:8em;font-size:16px;padding:10px 12px}
+#clear-budget{padding:11px 14px;color:var(--accent)}
+#budget-help,#price-alert{color:var(--muted);font-size:14px;line-height:1.5}
+#price-alert{border-left:2px solid var(--accent);padding:10px 14px;background:var(--panel)}
+.record-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.45}
+.record-price strong{font-weight:600;color:var(--accent)}
+.record-price.pending strong{color:var(--muted);font-weight:400}
+.album-info .record-price{margin-top:auto;border-top:1px solid var(--border);padding-top:12px;justify-content:space-between}
+.sleeve .record-price{font-size:18px;margin:0 0 18px}
+.rank-row .record-price,.played-link .record-price{margin-top:6px;font-size:13px}
+@media(max-width:600px){
+ .credit-filter label{width:100%}
+ #budget3{flex:1}
+ #budget-help{width:100%}
+ .record-price{font-size:13px}
+ .rank-row .record-price{font-size:12px;overflow-wrap:anywhere}
+}
 </style>
 </head>
 
@@ -621,6 +641,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 </header>
 
 <main>
+<p id="price-alert" role="status" hidden></p>
 <section id="community-page" aria-labelledby="community-heading" hidden>
   <p class="home-eyebrow">Gift &amp; Spin · All time</p>
   <div class="community-top">
@@ -673,7 +694,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">01</div>
       <h3>Gift</h3>
       <p>
-        One gifted subscription earns one credit.
+        Each gifted subscription earns one credit.
         Use !credits in Twitch chat to check your balance.
       </p>
     </div>
@@ -682,23 +703,29 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">02</div>
       <h3>Pick a record</h3>
       <p>
-        Each started 15 minutes costs one credit, with 60 seconds of grace per album. Prices range from 1 to 7 credits.
+        Check the credit price on each album. “Price pending” means the cost hasn’t been confirmed yet.
       </p>
     </div>
 
     <div class="step">
       <div class="step-number">03</div>
-      <h3>Enjoy the spin</h3>
+      <h3>Request status</h3>
       <p>
-        Requests are paused while we update the live widget. You can still browse album prices.
+        Requests are paused. Browse the collection and check prices before the next spin.
       </p>
     </div>
 
   </section>
 
   <h2 class="section-heading">The Record Collection</h2>
+  <div class="credit-filter">
+    <label for="budget3">What can I spin?</label>
+    <input id="budget3" type="number" min="0" step="1" inputmode="numeric" placeholder="My credits" aria-describedby="budget-help">
+    <button id="clear-budget" type="button">Clear</button>
+    <span id="budget-help">Enter your balance to see albums within budget.</span>
+  </div>
 
-  <label style="display:block;margin:16px 0">What can I spin? <input style="width:10em" id="budget3" type="number" min="0" step="1" placeholder="My credits"></label>
+
   <div class="filters">
 
     <input
@@ -739,7 +766,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   <h2 class="section-heading">Album Rankings</h2>
   <p class="rank-intro">Two perspectives on the records we've listened to: Bumpkin's personal ranking and the community's ranking.</p>
   <details class="rank-guide"><summary>How the tiers work</summary><div id="rank-legend" class="rank-legend"></div></details>
-  <label style="display:block;margin:16px 0">What can I spin? <input style="width:10em" id="budget3" type="number" min="0" step="1" placeholder="My credits"></label>
+
   <div class="filters">
     <input id="rank-search" type="search" placeholder="Search albums or artists..." aria-label="Search ranked albums">
     <select id="rank-genre" aria-label="Rankings genre"><option value="">All genres</option></select>
@@ -800,37 +827,16 @@ function showToast(message) {
   }, 3500);
 }
 
-function priceLabel(r){
- const runtime=r.seconds?Math.floor(r.seconds/60)+':'+String(r.seconds%60).padStart(2,'0')+' · ':'';
- return runtime+(r.cost?r.cost+(r.cost===1?' credit':' credits'):'Requests unavailable');
-}
-function priceButton(b,r){
- b.disabled=true;
- b.textContent=r.cost?'Requests paused':'Runtime pending';
- b.setAttribute('aria-label',r.album+' · '+priceLabel(r)+' · Requests paused');
- return;
- b.textContent=r.cost?'Copy !request '+r.id+' '+r.cost:'Requests unavailable';
- b.setAttribute('aria-label',r.album+' · '+priceLabel(r)+(r.cost?' · Copy request':''));
-}
-async function copyRequest(id) {
-  return showToast("Requests are paused.");
-  const r=records.find(a=>a.id===id);
-  if(!r?.cost)return showToast("Requests unavailable for this album.");
-  const command = "!request " + id+" "+r.cost;
-
-  try {
-    await navigator.clipboard.writeText(command);
-
-    showToast(
-      "Copied " + command + " — paste it into Twitch chat!"
-    );
-
-  } catch {
-    window.prompt(
-      "Copy this command into Twitch chat:",
-      command
-    );
+function priceLine(r){
+  const line=node('span','record-price'+(r.cost?'':' pending'));
+  line.append(node('strong','',r.cost?r.cost+(r.cost===1?' credit':' credits'):'Price pending'));
+  if(r.seconds){
+    const time=node('time','',Math.floor(r.seconds/60)+':'+String(r.seconds%60).padStart(2,'0'));
+    time.dateTime='PT'+r.seconds+'S';
+    time.title='Album runtime (minutes and seconds)';
+    line.append(time);
   }
+  return line;
 }
 
 function safeArtwork(value) {
@@ -900,21 +906,8 @@ function createAlbumCard(record) {
   genre.className = "genre";
   genre.textContent = record.genre || "Uncategorized";
 
-  const request = document.createElement("button");
+  info.append(title,artist,genre,priceLine(record));
 
-  request.type = "button";
-  request.className = "request-button";
-  request.textContent = "Copy !request " + record.id;
-
-  request.setAttribute(
-    "aria-label",
-    "Copy request command for " + record.album
-  );
-
-  request.onclick = () => copyRequest(record.id);
-
-  priceButton(request,record);
-  info.append(title,artist,genre,node('p','artist',priceLabel(record)),request);
   card.append(artwork, info);
 
   return card;
@@ -950,9 +943,13 @@ function render() {
   const selectedGenre = byId("genre").value;
   const sort = byId("sort").value;
 
-  const budget=byId('budget3').value;
+  const input=byId('budget3');
+  const budget=input.value;
+  const valid=input.validity.valid;
+  input.setAttribute('aria-invalid',String(!valid));
+  byId('clear-budget').disabled=valid&&budget==='';
   const matches = records.filter(record => {
-    if(budget!==''&&(!record.cost||record.cost>Number(budget)))return false;
+    if(!valid||budget!==''&&(!record.cost||record.cost>Number(budget)))return false;
     const text = [
       record.id,
       "#" + record.id,
@@ -986,7 +983,7 @@ function render() {
 
   byId("status").textContent =
     matches.length + " of " +
-    records.length + " records";
+    records.length + " records · " + records.filter(r=>r.cost).length + " priced in collection";
 
   const collection = byId("collection");
   collection.replaceChildren();
@@ -995,7 +992,8 @@ function render() {
     const empty = document.createElement("div");
 
     empty.className = "empty";
-    empty.textContent = "No matching records found.";
+    empty.textContent = !valid?'Enter a whole number of credits, zero or higher.':
+      budget!==''?'No matches within budget. Try a larger balance or clear your filters.':'No matching records found.';
 
     collection.appendChild(empty);
     return;
@@ -1010,18 +1008,18 @@ function render() {
   collection.appendChild(fragment);
 }
 
+let checkingCatalogue=false;
 async function loadCatalogue() {
-  if (loading) return;
-
-  loading = true;
-  loaded = false;
-  renderAlbum();
-
-  byId("refresh").disabled = true;
-  byId("collection").replaceChildren();
-  byId("status").textContent = "Loading the collection...";
-  renderHome();
-
+  if(checkingCatalogue)return;
+  checkingCatalogue=true;
+  loading=!loaded;
+  byId('refresh').disabled=true;
+  if(loading){
+    byId('status').textContent='Loading the collection…';
+    renderAlbum();
+    renderHome();
+  }
+  let changed=false;
   const controller = new AbortController();
 
   const timeout = setTimeout(
@@ -1030,7 +1028,7 @@ async function loadCatalogue() {
   );
 
   try {
-    const response = await fetch(CATALOGUE_URL, {
+    const response = await fetch(CATALOGUE_URL+"?v="+Math.floor(Date.now()/60000), {
       cache: "no-store",
       signal: controller.signal
     });
@@ -1041,7 +1039,7 @@ async function loadCatalogue() {
 
     const rows = await response.json();
 
-    if (!Array.isArray(rows)) {
+    if (!Array.isArray(rows)||!rows.length) {
       throw new Error("Invalid catalogue response");
     }
 
@@ -1059,7 +1057,7 @@ async function loadCatalogue() {
         !artist ||
         !album
       ) {
-        continue;
+        throw Error("Invalid album");
       }
 
       if (ids.has(id)) {
@@ -1083,34 +1081,32 @@ async function loadCatalogue() {
       });
     }
 
-    records = updated;
-    loaded = true;
-
-    updateGenres();
-    render();
-
+    byId('price-alert').hidden=true;
+    changed=!loaded||JSON.stringify(updated)!==JSON.stringify(records);
+    if(changed){records=updated;loaded=true;}
   } catch {
-    records = [];
-
-    byId("collection").replaceChildren();
-
-    byId("status").textContent =
-      "The collection is temporarily unavailable. " +
-      "Please try refreshing.";
-
+    const notice=byId('price-alert');
+    notice.textContent=loaded?'Showing the last saved collection. Prices may be out of date. Retrying automatically.':'The collection is unavailable. Retrying automatically.';
+    notice.hidden=false;
+    if(!loaded)byId('status').textContent='Collection unavailable. Try Refresh.';
   } finally {
     clearTimeout(timeout);
-
-    loading = false;
-    byId("refresh").disabled = false;
-    renderRankings();
-    renderHome();
-    renderAlbum();
+    checkingCatalogue=false;
+    loading=false;
+    byId('refresh').disabled=false;
   }
+  if(changed){updateGenres();render();}
+  if(changed||!loaded){renderRankings();renderHome();renderAlbum();}
 }
+function refreshVisible(){if(!document.hidden)loadCatalogue()}
+setInterval(refreshVisible,60000);
+document.addEventListener('visibilitychange',refreshVisible);
+window.addEventListener('online',refreshVisible);
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshVisible()});
 
 byId("search").addEventListener("input", render);
 byId("budget3").addEventListener("input", render);
+byId('clear-budget').onclick=()=>{byId('budget3').value='';render();byId('budget3').focus()};
 byId("genre").addEventListener("change", render);
 byId("sort").addEventListener("change", render);
 byId("refresh").addEventListener("click", loadCatalogue);
@@ -1547,8 +1543,6 @@ function renderAlbum(){
   if(meta.length)info.append(node('p','sleeve-meta',meta.join('  ·  ')));
   else info.append(node('div','sleeve-meta'));
   const actions=node('div','sleeve-actions');
-  const request=node('button','','Copy !request '+r.id);
-  request.onclick=()=>copyRequest(r.id);
   const share=node('button','','Copy album link');
   share.onclick=async()=>{
     const url=new URL(albumPath(r.id),location.href);
@@ -1556,8 +1550,8 @@ function renderAlbum(){
     try{await navigator.clipboard.writeText(url.href);showToast('Album link copied');}
     catch{window.prompt('Copy this album link',url.href);}
   };
-  priceButton(request,r); info.append(node('p','sleeve-meta',priceLabel(r)));
-  actions.append(request,share);
+  info.append(priceLine(r),node('p','artist','Requests are paused.'));
+  actions.append(share);
   info.append(actions);
   const row=rankState==='ready'?rankingRows.find(x=>x.id===r.id):null;
   if(rankState==='ready'){
@@ -1646,7 +1640,7 @@ function renderPlayed(){
     cover.setAttribute('aria-hidden','true');
     const info=node('span');
     if(!list.children.length)info.append(node('span','played-label','Latest spin'));
-    info.append(node('span','album-title',r.album),node('span','artist',r.artist));
+    info.append(node('span','album-title',r.album),node('span','artist',r.artist),priceLine(r));
     const arrow=node('span','played-arrow','→');
     arrow.setAttribute('aria-hidden','true');
     link.append(cover,info,arrow);
@@ -1738,7 +1732,7 @@ function createPollDetails(r){
   });return detail;
 }
 
-function createRankRow(r){const item=node('article','rank-row');const art=node('div','artwork rank-art');const fallback=node('div','artwork-placeholder','♫');fallback.setAttribute('aria-hidden','true');art.append(fallback);if(r.artwork){const img=node('img');img.alt=r.album+' album cover';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=r.artwork;art.append(img);}const info=node('div');const title=node('h3','album-title');title.append(albumLink(r));info.append(title,node('div','artist',r.artist),node('div','genre',r.genre||'Uncategorized'));item.append(art,info);const pollDetail=r.polls.length?createPollDetails(r):null;for(const [label,t] of [['Bumpkin',r.personal],['Chat',r.chat]]){const cell=node('div','rank-cell');cell.append(node('small','',label));if(label==='Chat'&&pollDetail){const btn=node('button','rank-poll-toggle');btn.type='button';btn.setAttribute('aria-label','Toggle community voting results for '+r.album);btn.setAttribute('aria-expanded','false');btn.append(badge(t));btn.onclick=()=>{pollDetail.open=!pollDetail.open;};pollDetail.addEventListener('toggle',()=>btn.setAttribute('aria-expanded',String(pollDetail.open)));cell.append(btn);}else{cell.append(badge(t));}item.append(cell);}if(pollDetail)item.append(pollDetail);if(r.favoriteTrack||r.notes){const detail=node('details','rank-notes');detail.append(node('summary','','Listening notes'));if(r.favoriteTrack)detail.append(node('p','','Favorite track: '+r.favoriteTrack));if(r.notes)detail.append(node('p','',r.notes));item.append(detail);}return item;}
+function createRankRow(r){const item=node('article','rank-row');const art=node('div','artwork rank-art');const fallback=node('div','artwork-placeholder','♫');fallback.setAttribute('aria-hidden','true');art.append(fallback);if(r.artwork){const img=node('img');img.alt=r.album+' album cover';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=r.artwork;art.append(img);}const info=node('div');const title=node('h3','album-title');title.append(albumLink(r));info.append(title,node('div','artist',r.artist),node('div','genre',r.genre||'Uncategorized'),priceLine(r));item.append(art,info);const pollDetail=r.polls.length?createPollDetails(r):null;for(const [label,t] of [['Bumpkin',r.personal],['Chat',r.chat]]){const cell=node('div','rank-cell');cell.append(node('small','',label));if(label==='Chat'&&pollDetail){const btn=node('button','rank-poll-toggle');btn.type='button';btn.setAttribute('aria-label','Toggle community voting results for '+r.album);btn.setAttribute('aria-expanded','false');btn.append(badge(t));btn.onclick=()=>{pollDetail.open=!pollDetail.open;};pollDetail.addEventListener('toggle',()=>btn.setAttribute('aria-expanded',String(pollDetail.open)));cell.append(btn);}else{cell.append(badge(t));}item.append(cell);}if(pollDetail)item.append(pollDetail);if(r.favoriteTrack||r.notes){const detail=node('details','rank-notes');detail.append(node('summary','','Listening notes'));if(r.favoriteTrack)detail.append(node('p','','Favorite track: '+r.favoriteTrack));if(r.notes)detail.append(node('p','',r.notes));item.append(detail);}return item;}
 function renderRankings(){const out=byId('rank-list');out.replaceChildren();const status=byId('rank-status');if(rankState==='idle'||rankState==='loading'||loading){status.textContent='Loading rankings...';return;}if(rankState==='error'||!loaded){status.textContent=rankError||'The collection is unavailable. Try refreshing.';return;}const byAlbum=new Map(records.map(r=>[r.id,r]));const joined=rankingRows.filter(r=>byAlbum.has(r.id)).map(r=>({...byAlbum.get(r.id),...r}));const genres=[...new Set(joined.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));const genre=byId('rank-genre');const prev=genre.value;genre.replaceChildren(new Option('All genres',''));for(const g of genres)genre.add(new Option(g,g));if(genres.includes(prev))genre.value=prev;const query=byId('rank-search').value.trim().toLowerCase();const sort=byId('rank-sort').value;const matches=joined.filter(r=>(!genre.value||r.genre===genre.value)&&[r.artist,r.album,r.genre,r.id].join(' ').toLowerCase().includes(query));const alpha=(a,b)=>a.artist.localeCompare(b.artist)||a.album.localeCompare(b.album)||a.id-b.id;matches.sort((a,b)=>sort==='album'?a.album.localeCompare(b.album)||alpha(a,b):sort==='artist'?alpha(a,b):rankValue(a[sort])-rankValue(b[sort])||alpha(a,b));status.textContent=matches.length+' of '+joined.length+' ranked albums';if(!matches.length){out.append(node('div','empty',joined.length?'No matching ranked albums.':'No albums have been ranked publicly yet.'));return;}const frag=document.createDocumentFragment();for(const row of matches)frag.append(createRankRow(row));out.append(frag);}
 async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();renderHome();renderAlbum();}}}
 byId('rank-search').addEventListener('input',renderRankings);byId('rank-genre').addEventListener('change',renderRankings);byId('rank-sort').addEventListener('change',renderRankings);byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
