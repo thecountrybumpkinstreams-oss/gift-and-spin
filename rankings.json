@@ -14,96 +14,12 @@
                 ],
     "community":  {
                       "asOf":  "2026-12-12",
-                      "spins":  25,
-                      "picks":  3,
-                      "gifts":  3,
-                      "seconds":  3537,
+                      "spins":  0,
+                      "picks":  0,
+                      "gifts":  0,
+                      "seconds":  0,
                       "albums":  [
-                                     {
-                                         "id":  2,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  3,
-                                         "spins":  2,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  4,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  5,
-                                         "spins":  2,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  6,
-                                         "spins":  2,
-                                         "picks":  1
-                                     },
-                                     {
-                                         "id":  9,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  12,
-                                         "spins":  2,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  16,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  17,
-                                         "spins":  2,
-                                         "picks":  1
-                                     },
-                                     {
-                                         "id":  18,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  19,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  20,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  21,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  22,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  23,
-                                         "spins":  1,
-                                         "picks":  1
-                                     },
-                                     {
-                                         "id":  24,
-                                         "spins":  4,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  27,
-                                         "spins":  1,
-                                         "picks":  0
-                                     }
+
                                  ]
                   }
 }
