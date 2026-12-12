@@ -54,24 +54,6 @@
         "RecentOrder":  0
     },
     {
-        "RuntimeSeconds":  3482,
-        "Credits":  4,
-        "PriceKey":  "96d6e5217f771fb0b7795a169bc28941e8977d609abc02a4ad58d10442596ee6",
-        "RequestsOpen":  false,
-        "LeavesAt":  1797088860000,
-        "ReturnsAt":  1797693540000,
-        "FavoriteOrder":  0,
-        "ID":  4,
-        "Artist":  "Blue October",
-        "Album":  "This Is What I Live For",
-        "Genre":  "Alternative Rock",
-        "Artwork":  "https://blueoctobershop.com/cdn/shop/files/ThisIsWhatILiveForalbumcover.jpg?v=1724964381\u0026width=1946",
-        "Year":  "",
-        "Pressing":  "",
-        "Tracklist":  "",
-        "RecentOrder":  0
-    },
-    {
         "RuntimeSeconds":  926,
         "Credits":  1,
         "PriceKey":  "7670efea22ab0784f1f370d7cca227b60c0b040a78e6f7a48b8e1fed18008f0f",
