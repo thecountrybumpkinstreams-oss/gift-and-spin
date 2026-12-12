@@ -573,6 +573,21 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 .track-index,.track-time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .track-index{color:var(--accent)}
 
+
+.played-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.played-list li{min-width:0}
+.played-link{display:grid;grid-template-columns:82px minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--panel);padding:10px 18px 10px 10px;border:1px solid var(--border);border-radius:9px;color:var(--text);text-decoration:none;height:100%}
+.played-link:hover,.played-link:focus-visible{border-color:var(--accent)}
+.played-link .artwork{border-radius:5px}
+.played-link .artwork-placeholder{font-size:28px}
+.played-link .album-title,.played-link .artist{display:block;overflow-wrap:anywhere}
+.played-link .album-title{margin-bottom:3px}
+.played-link .artist{font-size:13px}
+.played-arrow{color:var(--accent);font-size:20px}
+.played-list li:first-child .played-link{border-color:#946839}
+.played-label{display:block;text-transform:uppercase;color:var(--accent);font-size:10px;letter-spacing:1.4px;font-weight:bold;margin:0 0 6px}
+#played-section .home-caption{margin:12px 0 0}
+@media(max-width:740px){.played-list{grid-template-columns:minmax(0,1fr)}.played-link{grid-template-columns:66px minmax(0,1fr) auto;gap:12px}.played-link .album-title{font-size:18px}}
 </style>
 </head>
 
@@ -623,6 +638,14 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     </div>
     <div id="home-new" class="home-grid" aria-live="polite"></div>
     <p class="home-caption">Ordered by newest catalogue entries, not verified purchase dates.</p>
+  </section>
+  <section class="home-section" id="played-section" aria-labelledby="played-heading" hidden>
+    <div class="home-section-head">
+      <h2 id="played-heading" class="section-heading" style="margin:0">Recently Played</h2>
+      <a href="#community">Community leaderboards →</a>
+    </div>
+    <ol class="played-list" id="played-list"></ol>
+    <p class="home-caption" id="played-caption"></p>
   </section>
   <section class="home-section" aria-labelledby="stats-heading">
     <div class="home-section-head"><div><p class="home-eyebrow">The collection in numbers</p><h2 id="stats-heading" class="section-heading" style="margin:0">On the record</h2></div><a href="#rankings">Explore album rankings →</a></div>
@@ -1584,7 +1607,38 @@ function showPage(){
 let lastRandomId=null;
 const fmt=n=>n.toLocaleString();
 function setStat(id,value){byId('stat-'+id).textContent=value===null?'—':fmt(value);}
+function renderPlayed(){
+  const section=byId('played-section'),list=byId('played-list');
+  section.hidden=true;
+  list.replaceChildren();
+  if(!loaded||loading||rankState!=='ready'||!community?.spins||!Array.isArray(community.recent))return;
+  const eligible=new Set(community.albums.filter(a=>a.spins>0).map(a=>a.id));
+  const catalogue=new Map(records.map(r=>[r.id,r]));
+  for(const id of community.recent){
+    const r=catalogue.get(id);
+    if(!r||!eligible.delete(id))continue;
+    const li=node('li'),link=node('a','played-link');
+    link.href=albumPath(id);
+    const cover=createAlbumCard(r).querySelector('.artwork');
+    cover.querySelector('.album-id').remove();
+    cover.setAttribute('aria-hidden','true');
+    const info=node('span');
+    if(!list.children.length)info.append(node('span','played-label','Latest spin'));
+    info.append(node('span','album-title',r.album),node('span','artist',r.artist));
+    const arrow=node('span','played-arrow','→');
+    arrow.setAttribute('aria-hidden','true');
+    link.append(cover,info,arrow);
+    li.append(link);
+    list.append(li);
+    if(list.children.length===4)break;
+  }
+  if(!list.children.length)return;
+  const date=new Date(community.asOf+'T00:00:00Z').toLocaleDateString(undefined,{dateStyle:'medium',timeZone:'UTC'});
+  byId('played-caption').textContent='From the latest community update · '+date+' UTC';
+  section.hidden=false;
+}
 function renderHome(){
+  renderPlayed();
   renderCommunity();
   const out=byId('home-new');out.replaceChildren();
   byId('home-random').disabled=!loaded||loading||!records.length;
