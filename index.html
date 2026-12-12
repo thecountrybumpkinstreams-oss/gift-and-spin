@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#191612">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Explore The Country Bumpkin's vinyl collection and choose your next Gift & Spin album request.">
+<meta name="description" content="Discover new records, explore album rankings and choose your next Gift & Spin request.">
 
 <title>Gift & Spin | The Country Bumpkin</title>
 
@@ -449,6 +449,55 @@ footer {
 .rank-poll-toggle {border:0; background:transparent; padding:0; border-radius:5px;}
 .rank-poll-toggle:hover:not(:disabled) {background:transparent;}
 @media(max-width:700px){.poll-detail{grid-column:1/-1}.poll-bar{grid-template-columns:20px minmax(0,1fr) 96px;gap:5px;}.poll-result{padding:9px;}}
+
+/* v2.8.0 — The Listening Archive: home */
+:root { --bg:#151311; --panel:#211c18; --border:#45372b; --accent:#e0a56c; --text:#f3e8d8; --muted:#b8a591; }
+body { background:var(--bg); }
+header { padding:24px 20px 0; background:radial-gradient(ellipse at 50% 0,#4b3021 0%,transparent 70%),linear-gradient(180deg,#251c16,#151311); }
+header .record-logo { width:56px;height:56px;margin:17px auto 10px; }
+header .record-logo::before { inset:16px; } header .record-logo::after { inset:25px; }
+header h1 { font-size:clamp(42px,6vw,76px); }
+header .tagline { margin:10px auto 18px; font-size:17px; }
+header .stream-link { padding:9px 16px; font-size:13px; }
+.site-nav { margin:24px auto 0; gap:4px; }
+.site-nav a { border:0; border-bottom:2px solid transparent; border-radius:0; padding:14px 22px; font-size:13px; font-weight:bold; }
+.site-nav a[aria-current="page"] { background:transparent; border-color:var(--accent); }
+main { max-width:1280px; padding:32px 24px; }
+.home-eyebrow { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:3px; font-weight:700; margin:0 0 10px; }
+.home-heading { font:normal clamp(32px,5vw,55px)/1.05 Georgia,serif; margin:0 0 12px; letter-spacing:-1.5px; }
+.home-lead { color:var(--muted); line-height:1.6; margin:0; max-width:640px; font-size:15px; }
+.home-section { margin:0 0 36px; }
+.home-section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:20px; }
+.home-section-head a { font-size:13px; white-space:nowrap; text-underline-offset:4px; }
+.home-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.home-grid .empty {grid-column:1/-1;}
+.home-grid .album-card { position:relative; min-width:0; }
+.home-grid .album-card:first-child { border-color:#a16e44; }
+.home-grid .album-card .artwork { aspect-ratio:1; }
+.home-grid .album-card .album-title { font-size:clamp(17px,2vw,21px); }
+.home-newest { position:absolute; top:10px;left:10px;background:#e0a56c;color:#1d150f;padding:6px 8px;border-radius:3px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;z-index:1; }
+.home-caption { font-size:12px;color:var(--muted); margin:12px 0 0;line-height:1.5; }
+.home-stats { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--border);border-radius:9px;background:var(--panel);overflow:hidden; }
+.home-stat {padding:22px 14px; text-align:center;min-width:0;}
+.home-stat+.home-stat {border-left:1px solid var(--border);}
+.home-stat strong {display:block;font:normal clamp(24px,4vw,39px)/1 Georgia,serif;color:var(--accent);margin-bottom:10px;font-variant-numeric:tabular-nums;}
+.home-stat span {display:block;color:var(--muted);font-size:12px;line-height:1.3;}
+.home-discover {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;border:1px solid var(--border);border-radius:10px;background:radial-gradient(ellipse at 0 0,#38291d,transparent 90%),var(--panel);}
+.home-discover h2 {font:normal 32px Georgia,serif;margin:0 0 12px;}
+.home-discover button.home-primary {margin-top:20px; background:var(--accent); color:#1d150f; font-weight:bold; border:1px solid var(--accent);}
+.home-discover button.home-primary:hover:not(:disabled) {background:#f0bb85;}
+.home-random-card {display:grid;grid-template-columns:112px minmax(0,1fr);gap:0;transform:none!important;}
+.home-random-card .artwork {height:100%; min-height:112px;aspect-ratio:auto;}
+.home-random-card .artwork img {position:absolute;inset:0;}
+.home-random-card .album-title {font-size:19px;}
+.home-random-card .album-info {padding:15px;}
+.home-random-card .genre {margin:8px 0 12px;}
+.home-random-card .request-button {padding:9px;}
+.home-actions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0 0;}
+.home-actions a {font-size:13px;text-underline-offset:4px;}
+.home-status {font-size:13px;color:var(--muted);line-height:1.5;}
+@media(max-width:700px) {main{padding:24px 16px}.home-section-head{align-items:flex-start;flex-direction:column;gap:10px}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-stat{border:0!important;border-bottom:1px solid var(--border)!important;padding:17px 8px}.home-stat:last-child{grid-column:1/-1;border-bottom:0!important}.home-discover{grid-template-columns:1fr;padding:20px;gap:20px}.site-nav a{padding:13px 12px}.home-grid .album-info{padding:12px}.home-grid .request-button{padding:10px 5px;font-size:12px}}
+
 </style>
 </head>
 
@@ -474,13 +523,41 @@ footer {
     Join the stream
   </a>
   <nav class="site-nav" aria-label="Gift &amp; Spin pages">
-    <a id="nav-collection" href="#records" aria-current="page">Collection</a>
+    <a id="nav-home" href="#home" aria-current="page">Home</a>
+    <a id="nav-collection" href="#records">Collection</a>
     <a id="nav-rankings" href="#rankings">Album Rankings</a>
   </nav>
 </header>
 
 <main>
-<div id="collection-page">
+<section id="home-page" aria-label="Home" hidden>
+  <section class="home-section" aria-labelledby="acquired-heading">
+    <div class="home-section-head">
+      <div><p class="home-eyebrow">Fresh from the collection</p><h2 id="acquired-heading" class="home-heading">Recently Acquired</h2><p class="home-lead">The newest additions to the record shelf. Explore them, request one, or find something unexpected.</p></div>
+      <a href="#records">Browse all records →</a>
+    </div>
+    <div id="home-new" class="home-grid" aria-live="polite"></div>
+    <p class="home-caption">Ordered by newest catalogue entries, not verified purchase dates.</p>
+  </section>
+  <section class="home-section" aria-labelledby="stats-heading">
+    <div class="home-section-head"><div><p class="home-eyebrow">The collection in numbers</p><h2 id="stats-heading" class="section-heading" style="margin:0">On the record</h2></div><a href="#rankings">Explore album rankings →</a></div>
+    <div class="home-stats" aria-label="Published collection statistics">
+      <div class="home-stat"><strong id="stat-records">—</strong><span>Records</span></div>
+      <div class="home-stat"><strong id="stat-artists">—</strong><span>Unique artists</span></div>
+      <div class="home-stat"><strong id="stat-genres">—</strong><span>Genres</span></div>
+      <div class="home-stat"><strong id="stat-ranked">—</strong><span>Ranked albums</span></div>
+      <div class="home-stat"><strong id="stat-votes">—</strong><span>Published poll votes</span></div>
+    </div>
+    <p id="home-status" class="home-status" role="status"></p>
+    <p class="home-caption">Poll votes include published historical polls and tiebreakers, not unique viewers. Figures reflect the latest published data, not a live feed.</p>
+    <div class="home-actions"><button id="home-refresh" type="button">Refresh data</button></div>
+  </section>
+  <section class="home-discover home-section" aria-labelledby="discover-heading">
+    <div><p class="home-eyebrow">Take a chance</p><h2 id="discover-heading">Discover a record</h2><p class="home-lead">Not sure what to listen to? Pick a random album from the collection. You might find a new favorite.</p><button id="home-random" class="home-primary" type="button" disabled>Find a random record</button></div>
+    <div id="home-random-result" aria-live="polite"><div class="empty">Your next discovery is waiting.</div></div>
+  </section>
+</section>
+<div id="collection-page" hidden>
 
   <section class="instructions" aria-label="How it works">
 
@@ -816,6 +893,7 @@ async function loadCatalogue() {
   byId("refresh").disabled = true;
   byId("collection").replaceChildren();
   byId("status").textContent = "Loading the collection...";
+  renderHome();
 
   const controller = new AbortController();
 
@@ -893,6 +971,7 @@ async function loadCatalogue() {
     loading = false;
     byId("refresh").disabled = false;
     renderRankings();
+    renderHome();
   }
 }
 
@@ -910,8 +989,37 @@ const validTier = t => tierOrder.includes(t) ? t : null;
 function node(tag, cls, value) { const n=document.createElement(tag); if(cls)n.className=cls; if(value!==undefined)n.textContent=value; return n; }
 function badge(tier) {const t=validTier(tier);return node('span','rank-badge rank-'+(t||'none'),t||'—');}
 for(const [i,t] of [...tierOrder,null].entries()){const line=node('div');line.append(badge(t),node('span','',tierLabels[i]||'Not yet ranked'));byId('rank-legend').append(line);}
-function rankPage(){return location.hash==='#rankings';}
-function showPage(){const ranked=rankPage();byId('collection-page').hidden=ranked;byId('rankings-page').hidden=!ranked;for(const [id,active] of [['nav-collection',!ranked],['nav-rankings',ranked]]){if(active)byId(id).setAttribute('aria-current','page');else byId(id).removeAttribute('aria-current');}if(ranked&&rankState==='idle')loadRankings();renderRankings();}
+function showPage(){
+  const page=location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  for(const name of ['home','collection','rankings']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  if((page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
+  if(page==='home')renderHome(); if(page==='rankings')renderRankings();
+}
+let lastRandomId=null;
+const fmt=n=>n.toLocaleString();
+function setStat(id,value){byId('stat-'+id).textContent=value===null?'—':fmt(value);}
+function renderHome(){
+  const out=byId('home-new');out.replaceChildren();
+  byId('home-random').disabled=!loaded||loading||!records.length;
+  byId('home-refresh').disabled=loading||rankState==='loading';
+  if(!loaded||loading){out.append(node('div','empty',loading?'Loading newest records...':'Collection unavailable. Refresh data to try again.'));}
+  else if(!records.length){out.append(node('div','empty','No records have been published yet.'));}
+  else {const latest=[...records].sort((a,b)=>b.id-a.id).slice(0,4);for(const [i,r] of latest.entries()){const card=createAlbumCard(r);if(i===0)card.querySelector('.artwork').append(node('span','home-newest','Newest'));out.append(card);}}
+  const ready=loaded&&!loading;
+  const ids=new Set(records.map(r=>r.id));
+  const ranks=rankingRows.filter(r=>ids.has(r.id));
+  setStat('records',ready?records.length:null);
+  setStat('artists',ready?new Set(records.map(r=>r.artist.trim().toLowerCase())).size:null);
+  setStat('genres',ready?new Set(records.map(r=>r.genre.trim().toLowerCase()).filter(Boolean)).size:null);
+  setStat('ranked',ready&&rankState==='ready'?ranks.length:null);
+  setStat('votes',ready&&rankState==='ready'?ranks.reduce((n,r)=>n+r.polls.reduce((m,p)=>m+p.total,0),0):null);
+  byId('home-status').textContent=!ready?(loading?'Loading collection…':'Collection unavailable.') : rankState==='ready'?'':rankState==='error'?'Rankings data unavailable; collection totals are still shown.':'Loading rankings statistics…';
+  if(lastRandomId!==null&&ready){const current=records.find(r=>r.id===lastRandomId);if(!current){lastRandomId=null;byId('home-random-result').replaceChildren(node('div','empty','Your next discovery is waiting.'));}else showRandom(current);}
+  if(!ready){byId('home-random-result').replaceChildren(node('div','empty','Your next discovery is waiting.'));}
+}
+function showRandom(r){const card=createAlbumCard(r);card.classList.add('home-random-card');byId('home-random-result').replaceChildren(card);}
+byId('home-random').addEventListener('click',()=>{if(!loaded||!records.length)return;const options=records.length>1?records.filter(r=>r.id!==lastRandomId):records;const r=options[Math.floor(Math.random()*options.length)];lastRandomId=r.id;showRandom(r);});
+byId('home-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});
 function rankValue(t){const i=tierOrder.indexOf(t);return i<0?99:i;}
 
 // Public poll data contains aggregate counts only. Legacy rankings remain readable.
@@ -966,7 +1074,7 @@ function createPollDetails(r){
 
 function createRankRow(r){const item=node('article','rank-row');const art=node('div','artwork rank-art');const fallback=node('div','artwork-placeholder','♫');fallback.setAttribute('aria-hidden','true');art.append(fallback);if(r.artwork){const img=node('img');img.alt=r.album+' album cover';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=r.artwork;art.append(img);}const info=node('div');info.append(node('h3','album-title',r.album),node('div','artist',r.artist),node('div','genre',r.genre||'Uncategorized'));item.append(art,info);const pollDetail=r.polls.length?createPollDetails(r):null;for(const [label,t] of [['Bumpkin',r.personal],['Chat',r.chat]]){const cell=node('div','rank-cell');cell.append(node('small','',label));if(label==='Chat'&&pollDetail){const btn=node('button','rank-poll-toggle');btn.type='button';btn.setAttribute('aria-label','Toggle community voting results for '+r.album);btn.setAttribute('aria-expanded','false');btn.append(badge(t));btn.onclick=()=>{pollDetail.open=!pollDetail.open;};pollDetail.addEventListener('toggle',()=>btn.setAttribute('aria-expanded',String(pollDetail.open)));cell.append(btn);}else{cell.append(badge(t));}item.append(cell);}if(pollDetail)item.append(pollDetail);if(r.favoriteTrack||r.notes){const detail=node('details','rank-notes');detail.append(node('summary','','Listening notes'));if(r.favoriteTrack)detail.append(node('p','','Favorite track: '+r.favoriteTrack));if(r.notes)detail.append(node('p','',r.notes));item.append(detail);}return item;}
 function renderRankings(){const out=byId('rank-list');out.replaceChildren();const status=byId('rank-status');if(rankState==='idle'||rankState==='loading'||loading){status.textContent='Loading rankings...';return;}if(rankState==='error'||!loaded){status.textContent=rankError||'The collection is unavailable. Try refreshing.';return;}const byAlbum=new Map(records.map(r=>[r.id,r]));const joined=rankingRows.filter(r=>byAlbum.has(r.id)).map(r=>({...byAlbum.get(r.id),...r}));const genres=[...new Set(joined.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));const genre=byId('rank-genre');const prev=genre.value;genre.replaceChildren(new Option('All genres',''));for(const g of genres)genre.add(new Option(g,g));if(genres.includes(prev))genre.value=prev;const query=byId('rank-search').value.trim().toLowerCase();const sort=byId('rank-sort').value;const matches=joined.filter(r=>(!genre.value||r.genre===genre.value)&&[r.artist,r.album,r.genre,r.id].join(' ').toLowerCase().includes(query));const alpha=(a,b)=>a.artist.localeCompare(b.artist)||a.album.localeCompare(b.album)||a.id-b.id;matches.sort((a,b)=>sort==='album'?a.album.localeCompare(b.album)||alpha(a,b):sort==='artist'?alpha(a,b):rankValue(a[sort])-rankValue(b[sort])||alpha(a,b));status.textContent=matches.length+' of '+joined.length+' ranked albums';if(!matches.length){out.append(node('div','empty',joined.length?'No matching ranked albums.':'No albums have been ranked publicly yet.'));return;}const frag=document.createDocumentFragment();for(const row of matches)frag.append(createRankRow(row));out.append(frag);}
-async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();}}}
+async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();renderHome();}}}
 byId('rank-search').addEventListener('input',renderRankings);byId('rank-genre').addEventListener('change',renderRankings);byId('rank-sort').addEventListener('change',renderRankings);byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
 
 loadCatalogue();
