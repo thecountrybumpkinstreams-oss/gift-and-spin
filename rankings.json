@@ -114,11 +114,6 @@
                                          "picks":  0
                                      },
                                      {
-                                         "id":  4,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
                                          "id":  6,
                                          "spins":  1,
                                          "picks":  0
@@ -138,10 +133,22 @@
                                      9,
                                      7,
                                      1,
-                                     4
+                                     6
                                  ]
                   },
     "archive":  [
+                    {
+                        "ID":  4,
+                        "Artist":  "Blue October",
+                        "Album":  "This Is What I Live For",
+                        "Artwork":  "https://blueoctobershop.com/cdn/shop/files/ThisIsWhatILiveForalbumcover.jpg?v=1724964381\u0026width=1946",
+                        "Genre":  "Alternative Rock",
+                        "Year":  "",
+                        "Pressing":  "",
+                        "Tracklist":  "",
+                        "ReturnsAt":  0,
+                        "LeavesAt":  0
+                    },
                     {
                         "ID":  5,
                         "Artist":  "Boston Symphony Chamber Players",
