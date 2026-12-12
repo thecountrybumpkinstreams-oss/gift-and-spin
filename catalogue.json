@@ -378,9 +378,9 @@
         "RecentOrder":  0
     },
     {
-        "RuntimeSeconds":  null,
-        "Credits":  null,
-        "PriceKey":  "30d48a4949f6f15f39f88c05095e1b5f15c7b65bce74dc7ea542219dc9ddf755",
+        "RuntimeSeconds":  2841,
+        "Credits":  4,
+        "PriceKey":  "43560937526f8f2f08efee532b2eb24d0f22638faeefb201f399f60661dddd78",
         "ID":  29,
         "Artist":  "Willie Nelson",
         "Album":  "Band of Brothers",
@@ -392,9 +392,9 @@
         "RecentOrder":  0
     },
     {
-        "RuntimeSeconds":  null,
-        "Credits":  null,
-        "PriceKey":  "ab283a4e4ef3321a63ab7392bb4f3cc4e84175e972ff7abc8886f8299cfbfc4d",
+        "RuntimeSeconds":  3261,
+        "Credits":  4,
+        "PriceKey":  "b5dece6e8ef5a1a544a6afd7cf12fefde23d23240978d77c97be911e83b2248e",
         "ID":  30,
         "Artist":  "Justin Bieber",
         "Album":  "SWAG",
