@@ -711,7 +711,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">03</div>
       <h3>Request status</h3>
       <p>
-        Copy a request, then paste it into Twitch chat during a stream. Credits are deducted only when your request is accepted.
+        Paste the copied command into Twitch chat during a stream. The current price is charged when your request is accepted.
       </p>
     </div>
 
@@ -829,7 +829,7 @@ function showToast(message) {
 
 function requestButton(r){
   if(!r.cost)return null;
-  const button=node('button','request-button','Copy !request '+r.id+' '+r.cost);
+  const button=node('button','request-button','Copy !request '+r.id);
   button.type='button';
   button.style.marginTop='12px';
   button.setAttribute('aria-label','Copy request for '+r.album+' at '+r.cost+(r.cost===1?' credit':' credits'));
@@ -839,7 +839,7 @@ function requestButton(r){
       showToast('Refresh the collection to confirm this price.');
       return;
     }
-    const command='!request '+r.id+' '+r.cost;
+    const command='!request '+r.id;
     try{
       await navigator.clipboard.writeText(command);
       showToast('Copied '+command+' — paste it into Twitch chat.');
