@@ -218,7 +218,7 @@ button:disabled {
   line-height: 1.5;
 }
 
-#collection {
+#archive-list, #collection {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
   gap: 20px;
@@ -644,6 +644,13 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
  #rankings-page .rank-row{grid-template-columns:44px minmax(0,1fr) 44px 36px;gap:6px;padding:8px}
  #rankings-page .rank-art{width:44px;height:44px}
 }
+</style><style>
+.archive-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:18px 0}
+#archive-list .album-card{position:relative;min-width:0}
+#archive-nav{text-align:center;margin:18px}
+.rotation-label{display:block;flex-basis:100%;font-size:13px;line-height:1.55;color:var(--accent);overflow-wrap:anywhere}
+.rotation-label time,.rotation-label strong{display:block;margin-top:4px}
+.record-price:has(.rotation-label){flex-wrap:wrap}
 </style></head>
 
 <body>
@@ -670,6 +677,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   <nav class="site-nav" aria-label="Gift &amp; Spin pages">
     <a id="nav-home" href="#home" aria-current="page">Home</a>
     <a id="nav-collection" href="#records">Collection</a>
+    <a id="nav-archive" href="#archive">Archive</a>
     <a id="nav-rankings" href="#rankings">Album Rankings</a>
     <a id="nav-community" href="#community">Community</a>
   </nav>
@@ -802,6 +810,15 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   </section>
 
 </div>
+<section id="archive-page" hidden aria-label="Record archive">
+  <p class="home-eyebrow">Out of rotation</p>
+  <h2 class="section-heading">The Archive</h2>
+  <p class="artist">Browse past records here. Requests become available when a record returns to the collection. Dates are shown in your local time.</p>
+  <div class="archive-tools"><input type="search" id="archive-search" placeholder="Find a record or artist" aria-label="Search the archive"><button id="archive-refresh">Refresh</button></div>
+  <p id="archive-status" role="status" class="artist"></p>
+  <div id="archive-list"></div>
+  <nav id="archive-nav" hidden aria-label="Archive pages"><button id="archive-prev">Previous</button> <button id="archive-next">Next</button></nav>
+</section>
 <section id="rankings-page" hidden aria-label="Album rankings">
   <h2 class="section-heading">Album Rankings</h2>
   <p class="rank-intro">Two perspectives on the records we've listened to: Bumpkin's personal ranking and the community's ranking.</p>
@@ -875,14 +892,69 @@ function showToast(message) {
   }, 3500);
 }
 
+let archiveRows=[],archivePage=1;
+const readableTime=t=>new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(t);
+const validTime=t=>Number.isSafeInteger(t)&&t>0&&t<8640000000000000?t:null;
+function rotationLabel(r){
+ const wrap=node('span','rotation-label');
+ function add(label,t){
+  if(!t)return;
+  const line=node('time','',label+' '+readableTime(t));
+  line.dateTime=new Date(t).toISOString();
+  wrap.append(line);
+ }
+ if(r.archived){
+  wrap.append(node('strong','','Archived · unavailable'));
+  add('Returns',r.returns);
+  if(r.returns&&r.leaves>r.returns)add('Leaves rotation',r.leaves);
+ }else{
+  add('Leaves rotation',r.leaves);
+  add('Returns',r.returns);
+ }
+ return wrap;
+}
+function readArchive(items){
+ const seen=new Set(),out=[];
+ for(const row of Array.isArray(items)?items:[]){
+  if(!Number.isSafeInteger(row?.ID)||row.ID<=0||seen.has(row.ID)||!row.Album||!row.Artist)continue;
+  seen.add(row.ID);
+  out.push({id:row.ID,artist:String(row.Artist),album:String(row.Album),genre:String(row.Genre||''),year:String(row.Year||''),
+    pressing:String(row.Pressing||''),tracklist:String(row.Tracklist||'').slice(0,4000),artwork:safeArtwork(row.Artwork),
+    archived:true,returns:validTime(row.ReturnsAt),leaves:validTime(row.LeavesAt)});
+ }
+ return out.sort((a,b)=>(a.returns||Infinity)-(b.returns||Infinity)||a.artist.localeCompare(b.artist)||a.album.localeCompare(b.album));
+}
+function archivedOnly(){
+ const active=new Set(records.map(r=>r.id));
+ return archiveRows.filter(r=>!active.has(r.id));
+}
+function renderArchive(){
+ const text=byId('archive-search').value.trim().toLowerCase();
+ const items=archivedOnly().filter(r=>[r.id,r.album,r.artist,r.genre].join(' ').toLowerCase().includes(text));
+ const pages=Math.max(1,Math.ceil(items.length/12));
+ archivePage=Math.min(pages,archivePage);
+ const start=(archivePage-1)*12;
+ byId('archive-list').replaceChildren(...items.slice(start,start+12).map(createAlbumCard));
+ byId('archive-status').textContent=rankState==='error'?'Archive unavailable. Try refreshing.':rankState!=='ready'?'Checking archive…':items.length?'Showing '+(start+1)+'–'+Math.min(start+12,items.length)+' of '+items.length:'No archived records found.';
+ byId('archive-nav').hidden=pages===1;
+ byId('archive-prev').disabled=archivePage===1;
+ byId('archive-next').disabled=archivePage===pages;
+}
+byId('archive-search').oninput=()=>{archivePage=1;renderArchive()};
+byId('archive-refresh').onclick=()=>{loadCatalogue();loadRankings()};
+for(const dir of ['prev','next'])byId('archive-'+dir).onclick=()=>{
+ archivePage+=dir==='next'?1:-1;renderArchive();byId('archive-status').scrollIntoView();
+};
+
 function requestButton(r){
-  if(!r.cost)return null;
+  if(r.archived||!r.cost||(r.leaves&&Date.now()>=r.leaves))return null;
   const button=node('button','request-button','Copy !request '+r.id);
   button.type='button';
   button.style.marginTop='12px';
   button.setAttribute('aria-label','Copy request for '+r.album+' at '+r.cost+(r.cost===1?' credit':' credits'));
   button.onclick=async()=>{
     const current=records.find(x=>x.id===r.id);
+    if(current?.leaves&&Date.now()>=current.leaves){showToast('This record has left rotation.');return}
     if(!byId('price-alert').hidden||current?.cost!==r.cost){
       showToast('Refresh the collection to confirm this price.');
       return;
@@ -896,6 +968,7 @@ function requestButton(r){
   return button;
 }
 function priceLine(r){
+  if(r.archived)return rotationLabel(r);
   const line=node('span','record-price'+(r.cost?'':' pending'));
   line.append(node('strong','',r.cost?r.cost+(r.cost===1?' credit':' credits'):'Price pending'));
   if(r.seconds){
@@ -904,6 +977,7 @@ function priceLine(r){
     time.title='Album runtime (minutes and seconds)';
     line.append(time);
   }
+  if(r.leaves||r.returns)line.append(rotationLabel(r));
   return line;
 }
 
@@ -1141,7 +1215,7 @@ async function loadCatalogue() {
         album,
         genre: String(row.Genre || "").trim(),
         year: String(row.Year??"").trim(),
-        closed:row.RequestsOpen===false,cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
+        leaves:validTime(row.LeavesAt),returns:validTime(row.ReturnsAt),closed:row.RequestsOpen===false,cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
       seconds:Number.isSafeInteger(row.RuntimeSeconds)&&row.RuntimeSeconds>0?row.RuntimeSeconds:null,
       tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
         pressing: String(row.Pressing??"").trim(),
@@ -1166,10 +1240,10 @@ async function loadCatalogue() {
     loading=false;
     byId('refresh').disabled=false;
   }
-  if(changed){updateGenres();render();}
+  if(changed){updateGenres();render();renderArchive();}
   if(changed||!loaded){renderRankings();renderHome();renderAlbum();}
 }
-function refreshVisible(){if(!document.hidden)loadCatalogue()}
+function refreshVisible(){if(!document.hidden){loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings()}}
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',refreshVisible);
 window.addEventListener('online',refreshVisible);
@@ -1575,18 +1649,20 @@ function renderAlbum(){
   if(!location.hash.startsWith('#album/'))return;
   const out=byId('album-page');
   const match=/^#album\/([1-9]\d{0,8})$/.exec(location.hash);
-  const list=[...records].sort((a,b)=>a.id-b.id);
+  const archived=match&&archivedOnly().some(r=>r.id===Number(match[1]));
+  const list=archived?archivedOnly():[...records].sort((a,b)=>a.id-b.id);
+  if(archived){byId('nav-archive').setAttribute('aria-current','location');byId('nav-collection').removeAttribute('aria-current')}
   const index=match?list.findIndex(r=>r.id===Number(match[1])):-1;
   const r=list[index];
   const nav=node('nav','sleeve-nav');
   nav.setAttribute('aria-label','Browse records');
   function link(text,target){
     const a=node('a','',text);
-    a.href=target?albumPath(target.id):'#records';
+    a.href=target?albumPath(target.id):archived?'#archive':'#records';
     if(target)a.title=target.artist+' — '+target.album;
     nav.append(a);
   }
-  link('← Collection');
+  link(archived?'← Archive':'← Collection');
   out.replaceChildren(nav);
   if(!loaded||!r){
     out.append(node('h2','section-heading',loading?'Loading album…':!loaded?'Collection unavailable':'Album unavailable'));
@@ -1680,8 +1756,8 @@ function showPage(){
   const detail=location.hash.startsWith('#album/');
   document.body.classList.toggle('on-album',detail);
   byId('album-page').hidden=!detail;
-  const page=location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
-  for(const name of ['home','collection','rankings','community']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  const page=location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  for(const name of ['home','collection','archive','rankings','community']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
   if(detail){
     byId('nav-collection').setAttribute('aria-current','location');
     renderAlbum();
@@ -1689,7 +1765,8 @@ function showPage(){
     window.scrollTo(0,0);
   }
   if(page==='community'){document.title='Community | Gift & Spin';renderCommunity();}
-  if((detail||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
+  if(page==='archive'){document.title='Archive | Gift & Spin';renderArchive();}
+  if((detail||page==='archive'||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
   if(page==='home')renderHome(); if(page==='rankings')renderRankings();
 }
 let lastRandomId=null;
@@ -1902,7 +1979,7 @@ for(const key of rankFields){
   });
 }
 
-async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();renderHome();renderAlbum();}}}
+async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;archiveRows=readArchive(data.archive);community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderArchive();renderRankings();renderHome();renderAlbum();}}}
 byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
 
 loadCatalogue();
