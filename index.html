@@ -498,6 +498,47 @@ main { max-width:1280px; padding:32px 24px; }
 .home-status {font-size:13px;color:var(--muted);line-height:1.5;}
 @media(max-width:700px) {main{padding:24px 16px}.home-section-head{align-items:flex-start;flex-direction:column;gap:10px}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-stat{border:0!important;border-bottom:1px solid var(--border)!important;padding:17px 8px}.home-stat:last-child{grid-column:1/-1;border-bottom:0!important}.home-discover{grid-template-columns:1fr;padding:20px;gap:20px}.site-nav a{padding:13px 12px}.home-grid .album-info{padding:12px}.home-grid .request-button{padding:10px 5px;font-size:12px}}
 
+.album-card,.rank-row{position:relative}
+.album-link{color:inherit;text-decoration:none}
+.album-link::after{content:"";position:absolute;inset:0;z-index:1}
+.album-link:hover,.album-link:focus-visible{color:var(--accent);text-decoration:underline}
+.album-card .request-button,.rank-row button,.rank-row details{position:relative;z-index:2}
+body.on-album header{padding:20px}
+body.on-album header>:not(.site-nav):not(h1){display:none}
+body.on-album header h1{font-size:30px;margin:0}
+body.on-album .site-nav{margin-top:14px}
+#album-page{max-width:1060px;margin:auto;overflow-wrap:anywhere}
+.sleeve-nav,.sleeve-actions,.sleeve-tiers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sleeve-nav{font-size:14px;margin-bottom:24px}
+.sleeve-nav a{padding:8px 0;text-decoration:none}
+.sleeve-nav a:hover{text-decoration:underline}
+.sleeve-nav a:first-child{margin-right:auto}
+.sleeve{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center}
+.sleeve .artwork{border-radius:7px;border:1px solid var(--border);box-shadow:0 14px 35px #0005}
+.sleeve .artwork img{object-fit:contain}
+.sleeve h2{font:normal clamp(32px,4.5vw,58px)/1.06 Georgia,serif;margin:0 0 12px}
+.sleeve-artist{font:normal 24px Georgia,serif;margin:0;color:var(--accent)}
+.sleeve-meta{color:var(--muted);line-height:1.6;margin:16px 0 24px}
+.sleeve-actions button{padding:12px 16px;font-size:14px}
+.sleeve-actions button:first-child{background:var(--accent);color:var(--bg);font-weight:bold}
+.sleeve-tiers{border-top:1px solid var(--border);margin-top:24px;padding-top:20px;gap:20px}
+.sleeve-tiers>div{display:flex;gap:10px;align-items:center;font-size:14px}
+.sleeve-track{line-height:1.6;margin:20px 0 0}
+.sleeve-track strong{color:var(--accent)}
+.sleeve-section{border-top:1px solid var(--border);padding-top:24px;margin-top:40px}
+.sleeve-section h3:not(.album-title){font:normal 28px Georgia,serif;margin:0 0 16px}
+.sleeve-section .poll-result{max-width:720px}
+.siblings{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:18px}
+@media(max-width:700px){
+ .sleeve{grid-template-columns:minmax(0,1fr)}
+ .sleeve .artwork{width:min(100%,390px);margin:auto}
+ .sleeve-nav{gap:10px;font-size:13px;margin-bottom:16px}
+ .sleeve-actions button{flex:auto}
+ .siblings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .siblings .album-info{padding:10px}
+ .siblings .request-button{padding:10px 4px}
+}
+
 </style>
 </head>
 
@@ -530,6 +571,7 @@ main { max-width:1280px; padding:32px 24px; }
 </header>
 
 <main>
+<section id="album-page" aria-label="Album details" tabindex="-1" hidden></section>
 <section id="home-page" aria-label="Home" hidden>
   <section class="home-section" aria-labelledby="acquired-heading">
     <div class="home-section-head">
@@ -767,7 +809,7 @@ function createAlbumCard(record) {
 
   const title = document.createElement("h3");
   title.className = "album-title";
-  title.textContent = record.album;
+  title.append(albumLink(record));
 
   const artist = document.createElement("div");
   artist.className = "artist";
@@ -889,6 +931,7 @@ async function loadCatalogue() {
 
   loading = true;
   loaded = false;
+  renderAlbum();
 
   byId("refresh").disabled = true;
   byId("collection").replaceChildren();
@@ -946,6 +989,9 @@ async function loadCatalogue() {
         artist,
         album,
         genre: String(row.Genre || "").trim(),
+        year: String(row.Year??"").trim(),
+        pressing: String(row.Pressing??"").trim(),
+        recent: Number(row.RecentOrder) || 0,
         artwork: safeArtwork(row.Artwork)
       });
     }
@@ -972,6 +1018,7 @@ async function loadCatalogue() {
     byId("refresh").disabled = false;
     renderRankings();
     renderHome();
+    renderAlbum();
   }
 }
 
@@ -989,10 +1036,130 @@ const validTier = t => tierOrder.includes(t) ? t : null;
 function node(tag, cls, value) { const n=document.createElement(tag); if(cls)n.className=cls; if(value!==undefined)n.textContent=value; return n; }
 function badge(tier) {const t=validTier(tier);return node('span','rank-badge rank-'+(t||'none'),t||'—');}
 for(const [i,t] of [...tierOrder,null].entries()){const line=node('div');line.append(badge(t),node('span','',tierLabels[i]||'Not yet ranked'));byId('rank-legend').append(line);}
+const siteTitle=document.title;
+const albumPath=id=>'#album/'+id;
+function albumLink(r){
+  const a=node('a','album-link',r.album);
+  a.href=albumPath(r.id);
+  a.setAttribute('aria-label',r.album+' by '+r.artist+' · album '+r.id);
+  return a;
+}
+function renderAlbum(){
+  if(!location.hash.startsWith('#album/'))return;
+  const out=byId('album-page');
+  const match=/^#album\/([1-9]\d{0,8})$/.exec(location.hash);
+  const list=[...records].sort((a,b)=>a.id-b.id);
+  const index=match?list.findIndex(r=>r.id===Number(match[1])):-1;
+  const r=list[index];
+  const nav=node('nav','sleeve-nav');
+  nav.setAttribute('aria-label','Browse records');
+  function link(text,target){
+    const a=node('a','',text);
+    a.href=target?albumPath(target.id):'#records';
+    if(target)a.title=target.artist+' — '+target.album;
+    nav.append(a);
+  }
+  link('← Collection');
+  out.replaceChildren(nav);
+  if(!loaded||!r){
+    out.append(node('h2','section-heading',loading?'Loading album…':!loaded?'Collection unavailable':'Album unavailable'));
+    if(!loading){
+      out.append(node('p','artist',loaded?'This album is not in the current public collection.':'Please try loading the collection again.'));
+      const retry=node('button','','Refresh collection');
+      retry.onclick=loadCatalogue;
+      out.append(retry);
+    }
+    return;
+  }
+  if(list.length>1){
+    link('‹ Previous',list[(index+list.length-1)%list.length]);
+    link('Next ›',list[(index+1)%list.length]);
+  }
+  document.title=r.album+' — '+r.artist+' | Gift & Spin';
+  const hero=node('article','sleeve');
+  const cover=createAlbumCard(r).querySelector('.artwork');
+  const img=cover.querySelector('img');
+  if(img){img.loading='eager';img.fetchPriority='high';}
+  const info=node('div');
+  info.append(node('p','home-eyebrow','Record No. '+String(r.id).padStart(3,'0')),
+    node('h2','',r.album),node('p','sleeve-artist',r.artist));
+  const meta=[r.year,r.genre,r.pressing].filter(Boolean);
+  if(meta.length)info.append(node('p','sleeve-meta',meta.join('  ·  ')));
+  else info.append(node('div','sleeve-meta'));
+  const actions=node('div','sleeve-actions');
+  const request=node('button','','Copy !request '+r.id);
+  request.onclick=()=>copyRequest(r.id);
+  const share=node('button','','Copy album link');
+  share.onclick=async()=>{
+    const url=new URL(albumPath(r.id),location.href);
+    url.search='';
+    try{await navigator.clipboard.writeText(url.href);showToast('Album link copied');}
+    catch{window.prompt('Copy this album link',url.href);}
+  };
+  actions.append(request,share);
+  info.append(actions);
+  const row=rankState==='ready'?rankingRows.find(x=>x.id===r.id):null;
+  if(rankState==='ready'){
+    const tiers=node('div','sleeve-tiers');
+    for(const [label,tier] of [['Bumpkin',row?.personal],['Chat',row?.chat]]){
+      const cell=node('div');
+      cell.append(node('span','',label),tier?badge(tier):node('span','artist','Unranked'));
+      tiers.append(cell);
+    }
+    info.append(tiers);
+    if(row?.favoriteTrack){
+      const track=node('p','sleeve-track');
+      track.append(node('strong','','Favorite track  ·  '),row.favoriteTrack);
+      info.append(track);
+    }
+  }else if(rankState==='error'){
+    const retry=node('button','','Retry rankings');
+    retry.onclick=loadRankings;
+    info.append(node('p','artist','Rankings unavailable.'),retry);
+  }else info.append(node('p','artist','Loading rankings…'));
+  hero.append(cover,info);
+  out.append(hero);
+  function section(title){
+    const block=node('section','sleeve-section');
+    block.append(node('h3','',title));
+    out.append(block);
+    return block;
+  }
+  if(row?.polls.length){
+    const votes=section('Community votes');
+    votes.append(createPollResult(row.polls[0]));
+    if(row.polls.length>1){
+      const older=node('details','poll-history');
+      older.append(node('summary','','Previous polls ('+(row.polls.length-1)+')'));
+      older.ontoggle=()=>{
+        if(older.open&&older.children.length===1)
+          for(const poll of row.polls.slice(1))older.append(createPollResult(poll));
+      };
+      votes.append(older);
+    }
+  }
+  const others=list.filter(x=>x.id!==r.id&&x.artist.toLowerCase()===r.artist.toLowerCase());
+  if(others.length){
+    const grid=node('div','siblings');
+    for(const other of others)grid.append(createAlbumCard(other));
+    section('More by '+r.artist).append(grid);
+  }
+}
+
 function showPage(){
-  const page=location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  document.title=siteTitle;
+  const detail=location.hash.startsWith('#album/');
+  document.body.classList.toggle('on-album',detail);
+  byId('album-page').hidden=!detail;
+  const page=detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
   for(const name of ['home','collection','rankings']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
-  if((page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
+  if(detail){
+    byId('nav-collection').setAttribute('aria-current','location');
+    renderAlbum();
+    byId('album-page').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  if((detail||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
   if(page==='home')renderHome(); if(page==='rankings')renderRankings();
 }
 let lastRandomId=null;
@@ -1004,7 +1171,10 @@ function renderHome(){
   byId('home-refresh').disabled=loading||rankState==='loading';
   if(!loaded||loading){out.append(node('div','empty',loading?'Loading newest records...':'Collection unavailable. Refresh data to try again.'));}
   else if(!records.length){out.append(node('div','empty','No records have been published yet.'));}
-  else {const latest=[...records].sort((a,b)=>b.id-a.id).slice(0,4);for(const [i,r] of latest.entries()){const card=createAlbumCard(r);if(i===0)card.querySelector('.artwork').append(node('span','home-newest','Newest'));out.append(card);}}
+  else {const dated=records.filter(r=>r.recent>0).sort((a,b)=>a.recent-b.recent);
+  byId('acquired-heading').textContent=dated.length?'Recently Acquired':'Latest Catalogue Entries';
+  byId('acquired-heading').parentElement.querySelector('.home-lead').textContent=dated.length?'The latest records with a known acquisition date.':'The latest additions by catalogue number.';
+  const latest=(dated.length?dated:[...records].sort((a,b)=>b.id-a.id)).slice(0,4);for(const [i,r] of latest.entries()){const card=createAlbumCard(r);if(i===0 && dated.length)card.querySelector('.artwork').append(node('span','home-newest','Newest'));out.append(card);}}
   const ready=loaded&&!loading;
   const ids=new Set(records.map(r=>r.id));
   const ranks=rankingRows.filter(r=>ids.has(r.id));
@@ -1072,9 +1242,9 @@ function createPollDetails(r){
   });return detail;
 }
 
-function createRankRow(r){const item=node('article','rank-row');const art=node('div','artwork rank-art');const fallback=node('div','artwork-placeholder','♫');fallback.setAttribute('aria-hidden','true');art.append(fallback);if(r.artwork){const img=node('img');img.alt=r.album+' album cover';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=r.artwork;art.append(img);}const info=node('div');info.append(node('h3','album-title',r.album),node('div','artist',r.artist),node('div','genre',r.genre||'Uncategorized'));item.append(art,info);const pollDetail=r.polls.length?createPollDetails(r):null;for(const [label,t] of [['Bumpkin',r.personal],['Chat',r.chat]]){const cell=node('div','rank-cell');cell.append(node('small','',label));if(label==='Chat'&&pollDetail){const btn=node('button','rank-poll-toggle');btn.type='button';btn.setAttribute('aria-label','Toggle community voting results for '+r.album);btn.setAttribute('aria-expanded','false');btn.append(badge(t));btn.onclick=()=>{pollDetail.open=!pollDetail.open;};pollDetail.addEventListener('toggle',()=>btn.setAttribute('aria-expanded',String(pollDetail.open)));cell.append(btn);}else{cell.append(badge(t));}item.append(cell);}if(pollDetail)item.append(pollDetail);if(r.favoriteTrack||r.notes){const detail=node('details','rank-notes');detail.append(node('summary','','Listening notes'));if(r.favoriteTrack)detail.append(node('p','','Favorite track: '+r.favoriteTrack));if(r.notes)detail.append(node('p','',r.notes));item.append(detail);}return item;}
+function createRankRow(r){const item=node('article','rank-row');const art=node('div','artwork rank-art');const fallback=node('div','artwork-placeholder','♫');fallback.setAttribute('aria-hidden','true');art.append(fallback);if(r.artwork){const img=node('img');img.alt=r.album+' album cover';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=r.artwork;art.append(img);}const info=node('div');const title=node('h3','album-title');title.append(albumLink(r));info.append(title,node('div','artist',r.artist),node('div','genre',r.genre||'Uncategorized'));item.append(art,info);const pollDetail=r.polls.length?createPollDetails(r):null;for(const [label,t] of [['Bumpkin',r.personal],['Chat',r.chat]]){const cell=node('div','rank-cell');cell.append(node('small','',label));if(label==='Chat'&&pollDetail){const btn=node('button','rank-poll-toggle');btn.type='button';btn.setAttribute('aria-label','Toggle community voting results for '+r.album);btn.setAttribute('aria-expanded','false');btn.append(badge(t));btn.onclick=()=>{pollDetail.open=!pollDetail.open;};pollDetail.addEventListener('toggle',()=>btn.setAttribute('aria-expanded',String(pollDetail.open)));cell.append(btn);}else{cell.append(badge(t));}item.append(cell);}if(pollDetail)item.append(pollDetail);if(r.favoriteTrack||r.notes){const detail=node('details','rank-notes');detail.append(node('summary','','Listening notes'));if(r.favoriteTrack)detail.append(node('p','','Favorite track: '+r.favoriteTrack));if(r.notes)detail.append(node('p','',r.notes));item.append(detail);}return item;}
 function renderRankings(){const out=byId('rank-list');out.replaceChildren();const status=byId('rank-status');if(rankState==='idle'||rankState==='loading'||loading){status.textContent='Loading rankings...';return;}if(rankState==='error'||!loaded){status.textContent=rankError||'The collection is unavailable. Try refreshing.';return;}const byAlbum=new Map(records.map(r=>[r.id,r]));const joined=rankingRows.filter(r=>byAlbum.has(r.id)).map(r=>({...byAlbum.get(r.id),...r}));const genres=[...new Set(joined.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));const genre=byId('rank-genre');const prev=genre.value;genre.replaceChildren(new Option('All genres',''));for(const g of genres)genre.add(new Option(g,g));if(genres.includes(prev))genre.value=prev;const query=byId('rank-search').value.trim().toLowerCase();const sort=byId('rank-sort').value;const matches=joined.filter(r=>(!genre.value||r.genre===genre.value)&&[r.artist,r.album,r.genre,r.id].join(' ').toLowerCase().includes(query));const alpha=(a,b)=>a.artist.localeCompare(b.artist)||a.album.localeCompare(b.album)||a.id-b.id;matches.sort((a,b)=>sort==='album'?a.album.localeCompare(b.album)||alpha(a,b):sort==='artist'?alpha(a,b):rankValue(a[sort])-rankValue(b[sort])||alpha(a,b));status.textContent=matches.length+' of '+joined.length+' ranked albums';if(!matches.length){out.append(node('div','empty',joined.length?'No matching ranked albums.':'No albums have been ranked publicly yet.'));return;}const frag=document.createDocumentFragment();for(const row of matches)frag.append(createRankRow(row));out.append(frag);}
-async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();renderHome();}}}
+async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderRankings();renderHome();renderAlbum();}}}
 byId('rank-search').addEventListener('input',renderRankings);byId('rank-genre').addEventListener('change',renderRankings);byId('rank-sort').addEventListener('change',renderRankings);byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
 
 loadCatalogue();
