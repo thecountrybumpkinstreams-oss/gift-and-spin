@@ -692,9 +692,9 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 
     <div class="step">
       <div class="step-number">01</div>
-      <h3>Gift</h3>
+      <h3>Check your balance</h3>
       <p>
-        Each gifted subscription earns one credit.
+        
         Use !credits in Twitch chat to check your balance.
       </p>
     </div>
@@ -703,21 +703,22 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">02</div>
       <h3>Pick a record</h3>
       <p>
-        Check the credit price on each album. “Price pending” means the cost hasn’t been confirmed yet.
+        Browse the collection and copy the request command for your pick.
       </p>
     </div>
 
     <div class="step">
       <div class="step-number">03</div>
-      <h3>Request status</h3>
+      <h3>Request a spin</h3>
       <p>
-        Paste the copied command into Twitch chat during a stream. The current price is charged when your request is accepted.
+        Paste the copied command into Twitch chat during a stream.
       </p>
     </div>
 
   </section>
 
   <h2 class="section-heading">The Record Collection</h2>
+  <p id="requests-closed" role="status" hidden>Requests are closed. Feel free to browse the collection.</p>
   <div class="credit-filter">
     <label for="budget3">What can I spin?</label>
     <input id="budget3" type="number" min="0" step="1" inputmode="numeric" placeholder="My credits" aria-describedby="budget-help">
@@ -828,14 +829,14 @@ function showToast(message) {
 }
 
 function requestButton(r){
-  if(!r.cost)return null;
+  if(!r.cost||r.closed)return null;
   const button=node('button','request-button','Copy !request '+r.id);
   button.type='button';
   button.style.marginTop='12px';
   button.setAttribute('aria-label','Copy request for '+r.album+' at '+r.cost+(r.cost===1?' credit':' credits'));
   button.onclick=async()=>{
     const current=records.find(x=>x.id===r.id);
-    if(!byId('price-alert').hidden||current?.cost!==r.cost){
+    if(!byId('price-alert').hidden||current?.closed||current?.cost!==r.cost){
       showToast('Refresh the collection to confirm this price.');
       return;
     }
@@ -1093,7 +1094,7 @@ async function loadCatalogue() {
         album,
         genre: String(row.Genre || "").trim(),
         year: String(row.Year??"").trim(),
-        cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
+        closed:row.RequestsOpen===false,cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
       seconds:Number.isSafeInteger(row.RuntimeSeconds)&&row.RuntimeSeconds>0?row.RuntimeSeconds:null,
       tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
         pressing: String(row.Pressing??"").trim(),
@@ -1102,6 +1103,7 @@ async function loadCatalogue() {
       });
     }
 
+    byId('requests-closed').hidden=!updated.some(r=>r.closed);
     byId('price-alert').hidden=true;
     changed=!loaded||JSON.stringify(updated)!==JSON.stringify(records);
     if(changed){records=updated;loaded=true;}
