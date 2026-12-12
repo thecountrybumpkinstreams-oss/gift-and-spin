@@ -520,7 +520,7 @@ body.on-album .site-nav{margin-top:14px}
 .sleeve-artist{font:normal 24px Georgia,serif;margin:0;color:var(--accent)}
 .sleeve-meta{color:var(--muted);line-height:1.6;margin:16px 0 24px}
 .sleeve-actions button{padding:12px 16px;font-size:14px}
-.sleeve-actions button:first-child{background:var(--accent);color:var(--bg);font-weight:bold}
+.sleeve-actions .request-button{width:auto;background:var(--accent);color:var(--bg);font-weight:bold}
 .sleeve-tiers{border-top:1px solid var(--border);margin-top:24px;padding-top:20px;gap:20px}
 .sleeve-tiers>div{display:flex;gap:10px;align-items:center;font-size:14px}
 .sleeve-track{line-height:1.6;margin:20px 0 0}
@@ -711,7 +711,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">03</div>
       <h3>Request status</h3>
       <p>
-        Requests are paused. Browse the collection and check prices before the next spin.
+        Copy a request, then paste it into Twitch chat during a stream. Credits are deducted only when your request is accepted.
       </p>
     </div>
 
@@ -827,6 +827,26 @@ function showToast(message) {
   }, 3500);
 }
 
+function requestButton(r){
+  if(!r.cost)return null;
+  const button=node('button','request-button','Copy !request '+r.id+' '+r.cost);
+  button.type='button';
+  button.style.marginTop='12px';
+  button.setAttribute('aria-label','Copy request for '+r.album+' at '+r.cost+(r.cost===1?' credit':' credits'));
+  button.onclick=async()=>{
+    const current=records.find(x=>x.id===r.id);
+    if(!byId('price-alert').hidden||current?.cost!==r.cost){
+      showToast('Refresh the collection to confirm this price.');
+      return;
+    }
+    const command='!request '+r.id+' '+r.cost;
+    try{
+      await navigator.clipboard.writeText(command);
+      showToast('Copied '+command+' — paste it into Twitch chat.');
+    }catch{window.prompt('Copy this command and paste it into Twitch chat',command)}
+  };
+  return button;
+}
 function priceLine(r){
   const line=node('span','record-price'+(r.cost?'':' pending'));
   line.append(node('strong','',r.cost?r.cost+(r.cost===1?' credit':' credits'):'Price pending'));
@@ -907,6 +927,7 @@ function createAlbumCard(record) {
   genre.textContent = record.genre || "Uncategorized";
 
   info.append(title,artist,genre,priceLine(record));
+  const request=requestButton(record);if(request)info.append(request);
 
   card.append(artwork, info);
 
@@ -1550,7 +1571,8 @@ function renderAlbum(){
     try{await navigator.clipboard.writeText(url.href);showToast('Album link copied');}
     catch{window.prompt('Copy this album link',url.href);}
   };
-  info.append(priceLine(r),node('p','artist','Requests are paused.'));
+  info.append(priceLine(r));
+  const request=requestButton(r);if(request){request.style.marginTop='0';actions.append(request)}
   actions.append(share);
   info.append(actions);
   const row=rankState==='ready'?rankingRows.find(x=>x.id===r.id):null;
