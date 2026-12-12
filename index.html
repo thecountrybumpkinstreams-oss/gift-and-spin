@@ -651,6 +651,12 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 .rotation-label{display:block;flex-basis:100%;font-size:13px;line-height:1.55;color:var(--accent);overflow-wrap:anywhere}
 .rotation-label time,.rotation-label strong{display:block;margin-top:4px}
 .record-price:has(.rotation-label){flex-wrap:wrap}
+</style><style>
+#rotation-soon:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.soon-record{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.soon-record img{width:64px;height:64px;border-radius:5px;background:var(--panel);object-fit:cover}
+.soon-record .album-link{font:20px Georgia,serif}
+#rotation-soon>div>a{display:inline-block;margin-top:14px;color:var(--accent)}
 </style></head>
 
 <body>
@@ -698,6 +704,10 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   <section class="home-section" id="favorite-section" aria-labelledby="favorite-heading" hidden>
     <div class="home-section-head"><div><p class="home-eyebrow">On repeat</p><h2 class="home-heading" id="favorite-heading">Bumpkin's Current Favorites</h2></div></div>
     <div id="home-favorites" class="home-grid"></div>
+  </section>
+  <section id="rotation-soon" class="home-section" aria-label="Rotation calendar" hidden>
+    <div id="soon-out" hidden><p class="home-eyebrow">In the collection</p><h2 class="home-heading">Leaving Soon</h2><div></div><a href="#records">Browse collection →</a></div>
+    <div id="soon-in" hidden><p class="home-eyebrow">From the archive</p><h2 class="home-heading">Returning Soon</h2><div></div><a href="#archive">Browse archive →</a></div>
   </section>
   <section class="home-section" aria-labelledby="acquired-heading">
     <div class="home-section-head">
@@ -1243,7 +1253,16 @@ async function loadCatalogue() {
   if(changed){updateGenres();render();renderArchive();}
   if(changed||!loaded){renderRankings();renderHome();renderAlbum();}
 }
-function refreshVisible(){if(!document.hidden){loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings()}}
+async function refreshReturns(){
+ const ticket=rankRequest;
+ try{
+  const res=await fetch('./rankings.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!res.ok)return;
+  const data=await res.json();
+  if(ticket===rankRequest&&Array.isArray(data.archive)){archiveRows=readArchive(data.archive);renderSoon();renderArchive()}
+ }catch{}
+}
+function refreshVisible(){if(!document.hidden){loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||location.hash==='#home')&&rankState==='ready')refreshReturns()}}
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',refreshVisible);
 window.addEventListener('online',refreshVisible);
@@ -1802,7 +1821,25 @@ function renderPlayed(){
   byId('played-caption').textContent='From the latest community update · '+date+' UTC';
   section.hidden=false;
 }
+function renderSoon(){
+ const now=Date.now();
+ for(const [id,items,field] of [['soon-out',records,'leaves'],['soon-in',archivedOnly(),'returns']]){
+  const box=byId(id),list=box.querySelector('div');
+  const soon=items.filter(r=>r[field]>now&&r[field]-now<=31*86400000).sort((a,b)=>a[field]-b[field]||a.id-b.id);
+  box.hidden=!soon.length;list.replaceChildren();
+  for(const r of soon.slice(0,4)){
+   const row=node('article','soon-record'),info=node('div');
+   const cover=node('img');cover.loading='lazy';cover.alt='';cover.referrerPolicy='no-referrer';
+   if(r.artwork)cover.src=r.artwork;
+   info.append(albumLink(r),node('div','artist',r.artist),node('div','rotation-label',readableTime(r[field])));
+   row.append(cover,info);list.append(row);
+  }
+  if(soon.length>4)list.append(node('p','artist','And '+(soon.length-4)+' more'));
+ }
+ byId('rotation-soon').hidden=byId('soon-out').hidden&&byId('soon-in').hidden;
+}
 function renderHome(){
+ renderSoon();
  const picks=[1,2,3].map(n=>records.find(r=>r.favorite===n)).filter(Boolean);
  byId('favorite-section').hidden=!picks.length;
  byId('home-favorites').replaceChildren(...picks.map(createAlbumCard));
