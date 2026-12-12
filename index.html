@@ -711,14 +711,14 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">03</div>
       <h3>Request a spin</h3>
       <p>
-        Paste the copied command into Twitch chat during a stream.
+        Paste the command into Twitch chat when requests are open.
       </p>
     </div>
 
   </section>
 
   <h2 class="section-heading">The Record Collection</h2>
-  <p id="requests-closed" role="status" hidden>Requests are closed. Feel free to browse the collection.</p>
+  <p id="requests-closed" role="status" hidden>Requests are closed. You can still copy commands for later.</p>
   <div class="credit-filter">
     <label for="budget3">What can I spin?</label>
     <input id="budget3" type="number" min="0" step="1" inputmode="numeric" placeholder="My credits" aria-describedby="budget-help">
@@ -829,22 +829,22 @@ function showToast(message) {
 }
 
 function requestButton(r){
-  if(!r.cost||r.closed)return null;
+  if(!r.cost)return null;
   const button=node('button','request-button','Copy !request '+r.id);
   button.type='button';
   button.style.marginTop='12px';
   button.setAttribute('aria-label','Copy request for '+r.album+' at '+r.cost+(r.cost===1?' credit':' credits'));
   button.onclick=async()=>{
     const current=records.find(x=>x.id===r.id);
-    if(!byId('price-alert').hidden||current?.closed||current?.cost!==r.cost){
+    if(!byId('price-alert').hidden||current?.cost!==r.cost){
       showToast('Refresh the collection to confirm this price.');
       return;
     }
     const command='!request '+r.id;
     try{
       await navigator.clipboard.writeText(command);
-      showToast('Copied '+command+' — paste it into Twitch chat.');
-    }catch{window.prompt('Copy this command and paste it into Twitch chat',command)}
+      showToast(current.closed?'Copied '+command+' for later. Requests are closed.':'Copied '+command+' — paste it into Twitch chat.');
+    }catch{window.prompt(current.closed?'Copy for later. Requests are closed.':'Copy this command and paste it into Twitch chat',command)}
   };
   return button;
 }
