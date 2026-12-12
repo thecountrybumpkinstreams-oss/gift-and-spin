@@ -673,7 +673,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">01</div>
       <h3>Gift</h3>
       <p>
-        Gift subscriptions to earn points.
+        One gifted subscription earns one credit.
         Use !credits in Twitch chat to check your balance.
       </p>
     </div>
@@ -682,8 +682,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">02</div>
       <h3>Pick a record</h3>
       <p>
-        Explore the collection and copy the request
-        command for your favorite album.
+        Each started 15 minutes costs one credit, with 60 seconds of grace per album. Prices range from 1 to 7 credits.
       </p>
     </div>
 
@@ -691,8 +690,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
       <div class="step-number">03</div>
       <h3>Enjoy the spin</h3>
       <p>
-        Paste the command into Twitch chat.
-        Accepted requests join the playback queue.
+        Requests are paused while we update the live widget. You can still browse album prices.
       </p>
     </div>
 
@@ -700,6 +698,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 
   <h2 class="section-heading">The Record Collection</h2>
 
+  <label style="display:block;margin:16px 0">What can I spin? <input style="width:10em" id="budget3" type="number" min="0" step="1" placeholder="My credits"></label>
   <div class="filters">
 
     <input
@@ -740,6 +739,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   <h2 class="section-heading">Album Rankings</h2>
   <p class="rank-intro">Two perspectives on the records we've listened to: Bumpkin's personal ranking and the community's ranking.</p>
   <details class="rank-guide"><summary>How the tiers work</summary><div id="rank-legend" class="rank-legend"></div></details>
+  <label style="display:block;margin:16px 0">What can I spin? <input style="width:10em" id="budget3" type="number" min="0" step="1" placeholder="My credits"></label>
   <div class="filters">
     <input id="rank-search" type="search" placeholder="Search albums or artists..." aria-label="Search ranked albums">
     <select id="rank-genre" aria-label="Rankings genre"><option value="">All genres</option></select>
@@ -800,8 +800,23 @@ function showToast(message) {
   }, 3500);
 }
 
+function priceLabel(r){
+ const runtime=r.seconds?Math.floor(r.seconds/60)+':'+String(r.seconds%60).padStart(2,'0')+' · ':'';
+ return runtime+(r.cost?r.cost+(r.cost===1?' credit':' credits'):'Requests unavailable');
+}
+function priceButton(b,r){
+ b.disabled=true;
+ b.textContent=r.cost?'Requests paused':'Runtime pending';
+ b.setAttribute('aria-label',r.album+' · '+priceLabel(r)+' · Requests paused');
+ return;
+ b.textContent=r.cost?'Copy !request '+r.id+' '+r.cost:'Requests unavailable';
+ b.setAttribute('aria-label',r.album+' · '+priceLabel(r)+(r.cost?' · Copy request':''));
+}
 async function copyRequest(id) {
-  const command = "!request " + id;
+  return showToast("Requests are paused.");
+  const r=records.find(a=>a.id===id);
+  if(!r?.cost)return showToast("Requests unavailable for this album.");
+  const command = "!request " + id+" "+r.cost;
 
   try {
     await navigator.clipboard.writeText(command);
@@ -898,7 +913,8 @@ function createAlbumCard(record) {
 
   request.onclick = () => copyRequest(record.id);
 
-  info.append(title, artist, genre, request);
+  priceButton(request,record);
+  info.append(title,artist,genre,node('p','artist',priceLabel(record)),request);
   card.append(artwork, info);
 
   return card;
@@ -934,7 +950,9 @@ function render() {
   const selectedGenre = byId("genre").value;
   const sort = byId("sort").value;
 
+  const budget=byId('budget3').value;
   const matches = records.filter(record => {
+    if(budget!==''&&(!record.cost||record.cost>Number(budget)))return false;
     const text = [
       record.id,
       "#" + record.id,
@@ -1056,7 +1074,9 @@ async function loadCatalogue() {
         album,
         genre: String(row.Genre || "").trim(),
         year: String(row.Year??"").trim(),
-        tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
+        cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
+      seconds:Number.isSafeInteger(row.RuntimeSeconds)&&row.RuntimeSeconds>0?row.RuntimeSeconds:null,
+      tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
         pressing: String(row.Pressing??"").trim(),
         recent: Number(row.RecentOrder) || 0,
         artwork: safeArtwork(row.Artwork)
@@ -1090,6 +1110,7 @@ async function loadCatalogue() {
 }
 
 byId("search").addEventListener("input", render);
+byId("budget3").addEventListener("input", render);
 byId("genre").addEventListener("change", render);
 byId("sort").addEventListener("change", render);
 byId("refresh").addEventListener("click", loadCatalogue);
@@ -1535,6 +1556,7 @@ function renderAlbum(){
     try{await navigator.clipboard.writeText(url.href);showToast('Album link copied');}
     catch{window.prompt('Copy this album link',url.href);}
   };
+  priceButton(request,r); info.append(node('p','sleeve-meta',priceLabel(r)));
   actions.append(request,share);
   info.append(actions);
   const row=rankState==='ready'?rankingRows.find(x=>x.id===r.id):null;
