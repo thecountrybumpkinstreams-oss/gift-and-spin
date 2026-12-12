@@ -14,11 +14,16 @@
                 ],
     "community":  {
                       "asOf":  "2026-12-12",
-                      "spins":  1,
+                      "spins":  2,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  2497,
+                      "seconds":  2502,
                       "albums":  [
+                                     {
+                                         "id":  4,
+                                         "spins":  1,
+                                         "picks":  0
+                                     },
                                      {
                                          "id":  6,
                                          "spins":  1,
@@ -26,6 +31,7 @@
                                      }
                                  ],
                       "recent":  [
+                                     4,
                                      6
                                  ]
                   }
