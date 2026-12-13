@@ -657,7 +657,12 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 .soon-record img{width:64px;height:64px;border-radius:5px;background:var(--panel);object-fit:cover}
 .soon-record .album-link{font:20px Georgia,serif}
 #rotation-soon>div>a{display:inline-block;margin-top:14px;color:var(--accent)}
-</style></head>
+</style><style>
+.session-rules{margin:20px 0 28px;padding:17px 21px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--panel)}
+.session-rules h3,#commands-page .session-rules h3{font:normal 22px Georgia,serif;color:var(--accent);margin:0 0 10px}
+.session-rules p,#commands-page .session-rules p{font-size:15px;color:var(--text);margin:7px 0;line-height:1.55}
+</style>
+</head>
 
 <body>
 
@@ -730,6 +735,13 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 <div class="cmd-heading"><h2 class="home-heading" id="cmd-title">Viewer commands</h2><span role="status" id="cmd-gate">Checking requests…</span></div>
 <p class="cmd-help" id="cmd-help">Copy a command and paste it into Twitch chat. Only sending it in chat takes action.</p>
 <p class="cmd-help" id="cmd-gate-note"></p>
+<section class="session-rules" aria-label="Request rules">
+  <h3>How requests work</h3>
+  <p>Each stream starts with a fresh queue. We play requests on a first-come, first-served basis.</p>
+  <p>Requests stay open until the stream ends. Your album may not play during this broadcast.</p>
+  <p>When the stream ends, every unplayed request gets a full refund at its original credit price. Refunded requests don’t count toward playback achievements.</p>
+</section>
+
 <div class="cmd-tools"><input type="search" id="cmd-query" placeholder="Search commands, e.g. refund" aria-label="Search commands" autocomplete="off"><button type="button" id="cmd-clear">Clear</button></div>
 <div id="cmd-shortcuts" aria-label="Command categories"></div>
 <p id="cmd-count" class="cmd-help" role="status"></p>
@@ -849,6 +861,13 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     </div>
 
   </section>
+
+<section class="session-rules" aria-label="Request rules">
+  <h3>How requests work</h3>
+  <p>Each stream starts with a fresh queue. We play requests on a first-come, first-served basis.</p>
+  <p>Requests stay open until the stream ends. Your album may not play during this broadcast.</p>
+  <p>When the stream ends, every unplayed request gets a full refund at its original credit price. Refunded requests don’t count toward playback achievements.</p>
+</section>
 
   <h2 class="section-heading">The Record Collection</h2>
   <p id="requests-closed" role="status" hidden>Requests are closed. You can still copy commands for later.</p>
