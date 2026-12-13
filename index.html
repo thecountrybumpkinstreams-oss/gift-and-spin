@@ -686,11 +686,42 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     <a id="nav-archive" href="#archive">Archive</a>
     <a id="nav-rankings" href="#rankings">Album Rankings</a>
     <a id="nav-community" href="#community">Community</a>
+    <a id="nav-achievements" href="#achievements">Achievements</a>
   </nav>
 </header>
 
 <main>
 <p id="price-alert" role="status" hidden></p>
+<section id="achievements-page" hidden aria-labelledby="badge-heading">
+<style>
+#achievements-page{max-width:1080px;margin:auto}
+#achievements-page .badge-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}
+#achievements-page .badge-bar>*{min-width:0;max-width:100%}
+#badge-heading{margin:0}
+#badge-search{flex:1 1 180px}
+#badge-filter{flex:1 1 170px}
+#badge-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+#achievements-page .sleeve-badges{padding:18px;border:1px solid var(--border);border-radius:10px;background:var(--panel);overflow-wrap:anywhere}
+#achievements-page .sleeve-badges h3{font:23px Georgia,serif;margin:0 0 6px;color:var(--accent)}
+#achievements-page .badge-item{display:flex;align-items:center;gap:13px;line-height:1.5;min-width:0;padding:13px 0;border-top:1px solid var(--border)}
+#achievements-page .badge-item small{display:block;color:var(--accent)}
+#achievements-page .badge-vinyl{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#181410 0 4%,transparent 5%),linear-gradient(150deg,transparent 35%,#ffffff24,transparent 65%),repeating-radial-gradient(#161313 0 2px,#292522 2px 3px);box-shadow:0 0 0 1px #ffffff28,0 2px 5px #0007}
+#achievements-page .badge-vinyl:before{content:"";width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#1b1411 0 12%,transparent 14%),var(--medal)}
+#badge-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:0 22px}
+#achievements-page summary{color:var(--accent);cursor:pointer;font:21px Georgia,serif;margin:24px 0 12px}
+#achievements-page .artist{line-height:1.6}
+</style>
+<p class="home-eyebrow">Gift &amp; Spin · Community</p>
+<div class="badge-bar"><h2 id="badge-heading" class="home-heading">Achievements</h2><button id="badge-refresh">Refresh</button></div>
+<p class="artist">Voting in completed polls is free. Request badges count when your own pick starts playing. Check the badge guide below for milestones.</p>
+<p class="artist">In chat, use <strong>!achievements</strong> or <strong>!progress</strong>. Earners appear here by default. Send <strong>!badges private</strong> before participating to stay off this page, or <strong>!badges public</strong> to return. Changes appear after sync. Earlier public versions can retain names.</p>
+<div class="badge-bar"><input type="search" id="badge-search" placeholder="Find a viewer" aria-label="Find a viewer"><select id="badge-filter" aria-label="Filter by badge"></select></div>
+<p class="artist" id="badge-count" role="status"></p>
+<div id="badge-people"></div>
+<div class="badge-bar" id="badge-pagination" hidden><button id="badge-prev">Previous</button><span id="badge-page"></span><button id="badge-next">Next</button></div>
+<details open><summary>How to earn each badge</summary><div id="badge-guide"></div></details>
+</section>
+
 <section id="community-page" aria-labelledby="community-heading" hidden>
   <p class="home-eyebrow">Gift &amp; Spin · All time</p>
   <div class="community-top">
@@ -1278,13 +1309,13 @@ async function refreshReturns(){
   const res=await fetch('./rankings.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!res.ok)return;
   const data=await res.json();
-  if(ticket===rankRequest&&Array.isArray(data.archive)){const incoming=readArchive(data.archive);
+  if(ticket===rankRequest&&Array.isArray(data.archive)){const incoming=readArchive(data.archive);if(JSON.stringify(data.achievements)!==JSON.stringify(badgeData)){readBadges(data.achievements);drawBadges()}
    if(JSON.stringify(incoming)!==JSON.stringify(archiveRows)){
     archiveRows=incoming;renderHome();renderArchive();renderRankings();
    }}
  }catch{}
 }
-function refreshVisible(){if(!document.hidden){refreshDepartures();loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||['#home','#community','#rankings'].includes(location.hash))&&rankState==='ready')refreshReturns()}}
+function refreshVisible(){if(!document.hidden){refreshDepartures();loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||['#home','#community','#rankings','#achievements'].includes(location.hash))&&rankState==='ready')refreshReturns()}}
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',refreshVisible);
 window.addEventListener('online',refreshVisible);
@@ -1792,22 +1823,67 @@ function renderAlbum(){
   }
 }
 
+let badgeData=null,badgePage=1
+const medalColors={Bronze:'#ce906b',Silver:'#c5cbd2',Gold:'#efc76b',Platinum:'#a7e3d9',Holographic:'linear-gradient(125deg,#f3b5d8,#abdced,#fae282)'}
+function badgeItem(b,guide){
+ const row=node('div','badge-item'),disc=node('span','badge-vinyl'),info=node('div')
+ disc.style.setProperty('--medal',medalColors[b.tier]||medalColors.Bronze)
+ disc.setAttribute('aria-hidden','true')
+ info.append(node('strong','',b.name),node('small','',b.tier+' · '+b.kind))
+ if(guide)info.append(node('div','artist',b.description))
+ row.append(disc,info);return row
+}
+function drawBadges(){
+ if(location.hash!=='#achievements')return
+ const grid=byId('badge-people'),count=byId('badge-count'),pager=byId('badge-pagination'),guide=byId('badge-guide'),filter=byId('badge-filter')
+ grid.replaceChildren();guide.replaceChildren();pager.hidden=true
+ byId('badge-refresh').disabled=rankState==='loading'
+ if(rankState==='error'){count.textContent='Achievements unavailable. Please try Refresh.';return}
+ if(!badgeData){count.textContent=rankState==='ready'?'Achievements are coming soon.':'Loading achievements…';return}
+ const {catalog,people,enabled}=badgeData
+ const selected=filter.value
+ filter.replaceChildren(new Option('All badges',''),...catalog.map(b=>new Option(b.name,b.id)))
+ filter.value=catalog.some(b=>b.id===selected)?selected:''
+ guide.append(...catalog.map(b=>badgeItem(b,true)))
+ const q=byId('badge-search').value.toLowerCase().trim().replace(/^@/,'')
+ const rows=people.filter(p=>p.name.includes(q)&&(!filter.value||p.badges.includes(filter.value)))
+ const pages=Math.max(1,Math.ceil(rows.length/12))
+ badgePage=Math.min(badgePage,pages)
+ count.textContent=(enabled?'':'Earning is paused. ')+(rows.length?rows.length+' viewer'+(rows.length===1?'':'s')+' · A to Z':people.length?'No matching viewers.':'The first badges will appear here after sync.')
+ for(const p of rows.slice(12*(badgePage-1),12*badgePage)){
+  const card=node('article','sleeve-badges')
+  card.append(node('h3','','@'+p.name))
+  for(const b of catalog)if(p.badges.includes(b.id))card.append(badgeItem(b,false))
+  grid.append(card)
+ }
+ pager.hidden=pages===1;byId('badge-page').textContent=badgePage+' / '+pages
+ byId('badge-prev').disabled=badgePage===1;byId('badge-next').disabled=badgePage===pages
+}
+function readBadges(data){
+ badgeData=Array.isArray(data?.catalog)&&Array.isArray(data?.people)?data:null
+}
+byId('badge-search').oninput=byId('badge-filter').onchange=()=>{badgePage=1;drawBadges()}
+byId('badge-refresh').onclick=()=>loadRankings()
+for(const dir of ['next','prev'])byId('badge-'+dir).onclick=()=>{badgePage+=dir==='next'?1:-1;drawBadges();byId('badge-count').scrollIntoView()}
+
+
 function showPage(){
   document.title=siteTitle;
   const detail=location.hash.startsWith('#album/');
   document.body.classList.toggle('on-album',detail);
   byId('album-page').hidden=!detail;
-  const page=location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
-  for(const name of ['home','collection','archive','rankings','community']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  const page=location.hash==='#achievements'?'achievements':location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  for(const name of ['home','collection','archive','rankings','community','achievements']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
   if(detail){
     byId('nav-collection').setAttribute('aria-current','location');
     renderAlbum();
     byId('album-page').focus({preventScroll:true});
     window.scrollTo(0,0);
   }
+  if(page==='achievements'){document.title='Achievements | Gift & Spin';drawBadges()}
   if(page==='community'){document.title='Community | Gift & Spin';renderCommunity();}
   if(page==='archive'){document.title='Archive | Gift & Spin';renderArchive();}
-  if((detail||page==='archive'||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
+  if((detail||page==='achievements'||page==='archive'||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
   if(page==='home')renderHome(); if(page==='rankings')renderRankings();
 }
 let lastRandomId=null;
@@ -2038,7 +2114,7 @@ for(const key of rankFields){
   });
 }
 
-async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;archiveRows=readArchive(data.archive);community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;renderArchive();renderRankings();renderHome();renderAlbum();}}}
+async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;readBadges(data.achievements);archiveRows=readArchive(data.archive);community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;drawBadges();renderArchive();renderRankings();renderHome();renderAlbum();}}}
 byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
 
 loadCatalogue();
