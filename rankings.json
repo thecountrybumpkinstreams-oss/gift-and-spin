@@ -155,7 +155,7 @@
 
                 ],
     "achievements":  {
-                         "enabled":  false,
+                         "enabled":  true,
                          "catalog":  [
                                          {
                                              "id":  "first",
