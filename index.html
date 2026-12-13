@@ -504,7 +504,7 @@ main { max-width:1280px; padding:32px 24px; }
 .album-link:hover,.album-link:focus-visible{color:var(--accent);text-decoration:underline}
 .album-card .request-button,.rank-row button,.rank-row details{position:relative;z-index:2}
 body.on-album header{padding:20px}
-body.on-album header>:not(.site-nav):not(h1){display:none}
+
 body.on-album header h1{font-size:30px;margin:0}
 body.on-album .site-nav{margin-top:14px}
 #album-page{max-width:1060px;margin:auto;overflow-wrap:anywhere}
@@ -662,40 +662,106 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 .session-rules h3,#commands-page .session-rules h3{font:normal 22px Georgia,serif;color:var(--accent);margin:0 0 10px}
 .session-rules p,#commands-page .session-rules p{font-size:15px;color:var(--text);margin:7px 0;line-height:1.55}
 </style>
+<style>
+[hidden]{display:none!important}
+body header,body.on-album header{background:#191512;border-bottom:1px solid var(--border);padding:0 22px}
+.room-top{display:flex;align-items:center;justify-content:space-between;max-width:1140px;min-height:86px;margin:auto;gap:16px}
+body.on-album header>.room-top{display:flex}
+.room-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:32px Georgia,serif;letter-spacing:-1px;white-space:nowrap}
+.room-logo i,.room-disc{display:block;width:42px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#201812 0 4%,#dda468 5% 27%,transparent 28%),conic-gradient(from 30deg,transparent,#eee3 16%,transparent 25%,transparent 50%,#eee3 66%,transparent 75%),repeating-radial-gradient(#111 0 2px,#282725 2.5px 3px);border:1px solid #51463a;box-shadow:0 4px 12px #0006}
+.room-top .site-nav,body.on-album .room-top .site-nav{margin:0;gap:22px;display:flex;justify-content:center;flex-wrap:wrap}
+.room-top .site-nav a{padding:6px 0;font:14px Arial;color:#cebca8;border:0}
+.room-top .site-nav a:hover,.room-top .site-nav a[aria-current]{color:var(--accent)}
+.room-top .stream-link,.room-btn{display:inline-block;padding:13px 19px;border:1px solid #835f3e;border-radius:5px;color:var(--accent);font:14px Arial;text-decoration:none;white-space:nowrap}
+.room-btn.solid{background:var(--accent);color:#21170e;font-weight:bold}
+.room-btn:hover{border-color:var(--accent);filter:brightness(1.12)}
+main{max-width:1188px}
+#home-page,#collection-page{margin-top:-32px}
+#home-page{display:flex;flex-direction:column}
+#room-hero,#favorite-section,#room-strip{position:relative;isolation:isolate}
+#room-hero:before,#home-page:not(.air) #favorite-section:before,#room-strip:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 23% 35%,#513423 0%,#2e2118 32%,#1d1814 62%,#181512);border-bottom:1px solid var(--border);pointer-events:none}
+#room-hero{display:grid;grid-template-columns:49% minmax(0,1fr);align-items:center;padding:50px 0}
+.room-sleeve{position:relative;width:62%;margin-left:3%}
+.room-sleeve .room-disc{position:absolute;width:98%;right:-38%;top:1%;box-shadow:6px 18px 32px #0009}
+.room-sleeve.bare{margin:auto}.room-sleeve.bare .room-disc{position:relative;right:auto}
+.room-art{display:grid;place-items:center;width:100%;aspect-ratio:1;color:var(--accent);background:repeating-radial-gradient(#211b16 0 3px,#30251d 4px);font:32px Georgia;overflow:hidden;border-radius:3px}
+.room-art img{width:100%;height:100%;object-fit:cover;min-height:0}
+.room-sleeve .room-art{position:relative;box-shadow:4px 16px 32px #0009}
+.room-kicker{color:var(--accent);text-transform:uppercase;letter-spacing:2px;font:bold 11px Arial}
+.room-kicker:before{content:'ıIıı';letter-spacing:1px;margin-right:10px;font-size:16px}
+.room-copy h2{font:normal clamp(42px,4.6vw,66px)/1.05 Georgia;letter-spacing:-1.7px;margin:22px 0 14px;text-wrap:balance;overflow-wrap:anywhere}
+.room-artist{font:italic 26px Georgia;color:var(--muted);margin:0 0 34px}.room-actions,.room-row,#room-strip,.shelf-heading,.shelf-tabs{display:flex;align-items:center;gap:15px}
+.room-actions,.shelf-heading,.shelf-tabs{flex-wrap:wrap}
+.room-meta,.room-stamp{font:14px/1.5 Arial;color:var(--muted);margin:18px 0 0}.room-stamp{font-size:12px}
+.room-h,.shelf-heading h2{font:32px Georgia;letter-spacing:-.6px;margin:0}
+.room-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.room-row{color:var(--text);text-decoration:none}.room-row em{color:var(--accent);font:italic 18px Georgia}
+.room-row .room-art{width:76px;flex:none}.room-row h3{font:19px Georgia;margin:0}.room-row p{font:14px Arial;color:var(--muted);margin:6px 0 0}
+.room-row div,.room-song{overflow-wrap:anywhere}a.room-row:hover h3{color:var(--accent)}
+#room-next,#favorite-section,#played-section{padding:32px 0;border-bottom:1px solid var(--border);margin:0}
+#home-page:not(.air) #favorite-section:before{background:radial-gradient(ellipse at top,#3b291d,transparent 76%)}
+#home-page:not(.air) #favorite-section{text-align:center;padding:46px 0 38px}
+#favorite-heading{font:normal clamp(36px,4vw,56px)/1.1 Georgia;letter-spacing:-1.4px;margin:12px 0}
+#favorite-section .room-artist{font-size:18px;margin:0 0 28px}
+#home-favorites{max-width:950px;margin:auto;gap:28px}
+#home-favorites .album-card,#collection .album-card,#home-new .album-card{background:none;border:0;border-radius:0;box-shadow:none;position:relative;min-width:0;display:flex;flex-direction:column}
+#home-favorites .album-info,#collection .album-info,#home-new .album-info{padding:14px 0 0;min-width:0;overflow-wrap:anywhere;flex:1}
+#home-favorites .genre,#home-favorites .album-id{display:none}
+#home-favorites .artist{font:italic 17px Georgia}
+#home-favorites .album-title{font:23px Georgia}
+#home-favorites .record-price,#collection .record-price,#home-new .record-price{border:0;padding-top:4px}
+#home-favorites .request-button,#collection .request-button,#home-new .request-button{position:relative;z-index:2;padding:9px 6px;font:13px Arial;white-space:normal}
+#home-page:not(.air) #home-favorites .record-price{justify-content:center}
+#favorite-section>.room-btn{margin-top:26px}
+.air #favorite-section>.room-btn,.air #favorite-section>.room-artist,.air #favorite-section>.home-eyebrow{display:none}
+.air #favorite-heading{font-size:32px;margin:0 0 24px;letter-spacing:-.6px}
+.air #home-favorites{max-width:none}
+.air #home-favorites .album-card{display:grid;grid-template-columns:34% minmax(0,1fr);gap:16px;align-items:center}
+.air #home-favorites .album-info{padding:0}.air #home-favorites .album-title{font-size:20px}
+#home-page>.home-section:not(#favorite-section):not(#played-section){margin-top:32px;margin-bottom:8px}
+#room-strip{padding:14px 0}#room-strip .room-art{width:54px;flex:none}#room-strip a{margin-left:auto;white-space:nowrap;font:14px Arial}
+.room-song{font:19px Georgia;margin-top:3px}
+.shelf-heading{justify-content:space-between;padding:32px 0 18px}.shelf-tabs button{background:none;padding:7px 0;font:14px Arial;color:var(--muted);border:0;border-bottom:1px solid transparent;border-radius:0}
+.shelf-tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#collection{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 22px}
+#collection .album-title{font:19px Georgia}
+#collection-page .instructions{margin:20px 0}
+#collection-page .session-rules{margin:18px 0}
+#collection-page details{margin:10px 0 20px}#collection-page summary{cursor:pointer;font:21px Georgia;color:var(--accent)}
+#collection-page .filters{margin-bottom:12px}
+@media(min-width:1188px){#room-hero:before,#home-page:not(.air) #favorite-section:before,#room-strip:before{inset-inline:calc(570px - 50vw + 9px)}}
+@media(max-width:1187px){#room-hero:before,#home-page:not(.air) #favorite-section:before,#room-strip:before{inset-inline:-24px}.room-top .site-nav{gap:14px}.room-top .stream-link{display:none}#collection{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.room-top{flex-direction:column;padding:18px 0}.room-top .site-nav{gap:5px 18px}.air #home-favorites .album-card{display:flex}.room-row{gap:9px}.room-row .room-art{width:54px}.room-row em{display:none}#collection{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#room-hero{display:block;text-align:center;padding:32px 0}.room-sleeve,.room-sleeve.bare{width:min(60%,300px);margin:0 auto 32px;left:-9%}.room-sleeve.bare{left:0}.room-copy h2{font-size:38px;margin:12px 0}.room-artist{font-size:22px;margin-bottom:24px}.room-actions{justify-content:center;gap:10px}.room-btn{padding:12px 13px;font-size:13px}.room-list{grid-template-columns:1fr;gap:14px}.room-row em{display:block}.room-row{gap:14px}.room-song{font-size:16px}#room-strip .room-art{width:40px}#room-strip{gap:8px}#room-strip a{font-size:12px}#home-favorites{grid-template-columns:1fr;gap:22px}#home-favorites .album-card,.air #home-favorites .album-card{display:grid;grid-template-columns:34% minmax(0,1fr);gap:15px;align-items:center;text-align:left}#home-page:not(.air) #home-favorites .record-price{justify-content:flex-start}#home-favorites .album-info{padding:0}#home-favorites .album-title{font-size:20px}.room-logo{font-size:28px}.room-top .site-nav a{font-size:13px}.shelf-heading h2,.room-h{font-size:28px}#collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}#collection .album-title{font-size:17px}.shelf-tabs{gap:12px}.shelf-tabs button{font-size:13px}}
+@media(max-width:700px){#room-hero:before,#home-page:not(.air) #favorite-section:before,#room-strip:before{inset-inline:-16px}#home-page,#collection-page{margin-top:-24px}}
+
+.room-copy a.room-kicker{text-decoration:none;display:inline-block}.room-copy a.room-kicker:hover{text-decoration:underline}
+@media(max-width:1187px){.room-top .stream-link{display:inline-block;font-size:13px;padding:8px 12px}.room-top{flex-wrap:wrap;justify-content:center;padding:16px 0;gap:10px 22px}.room-top nav.site-nav{order:3;width:100%;gap:5px 17px}}
+@media(max-width:980px){.room-top{flex-direction:row}}
+@media(max-width:480px){.room-top .stream-link{padding:6px 9px;font-size:12px}.room-logo{font-size:24px;gap:7px}.room-logo i{width:30px}body header,body.on-album header{padding:0 12px}.room-top{gap:10px 13px}}
+
+
+</style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">
-    The Country Bumpkin Presents
-  </div>
-
-  <div class="record-logo" aria-hidden="true"></div>
-
-  <h1>Gift &amp; Spin</h1>
-
-  <p class="tagline">
-    Your gifts. Your choice. Our soundtrack.
-  </p>
-
-  <a class="stream-link"
+<header><div class="room-top"><a href="#home" class="room-logo"><i aria-hidden="true"></i>Gift &amp; Spin</a><nav class="site-nav" aria-label="Gift &amp; Spin pages">
+    <a id="nav-home" href="#home" aria-current="page">Home</a>
+    <a id="nav-queue" href="#queue">Live Queue</a>
+    <a id="nav-collection" href="#records">Collection</a>
+    <a id="nav-archive" href="#archive">Archive</a>
+    <a id="nav-rankings" href="#rankings">Rankings</a>
+    <a id="nav-community" href="#community">Community</a>
+    <a id="nav-achievements" href="#achievements">Achievements</a>
+    <a id="nav-commands" href="#commands">Commands</a>
+  </nav><a class="stream-link"
      href="https://www.twitch.tv/the_countrybumpkin"
      target="_blank"
      rel="noopener noreferrer">
     Join the stream
   </a>
-  <nav class="site-nav" aria-label="Gift &amp; Spin pages">
-    <a id="nav-home" href="#home" aria-current="page">Home</a>
-    <a id="nav-queue" href="#queue">Live Queue</a>
-    <a id="nav-collection" href="#records">Collection</a>
-    <a id="nav-archive" href="#archive">Archive</a>
-    <a id="nav-rankings" href="#rankings">Album Rankings</a>
-    <a id="nav-community" href="#community">Community</a>
-    <a id="nav-achievements" href="#achievements">Achievements</a>
-    <a id="nav-commands" href="#commands">Commands</a>
-  </nav>
-</header>
+  </div></header>
 
 <main>
 <p id="price-alert" role="status" hidden></p>
@@ -769,13 +835,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 <div class="cmd-heading"><h2 class="home-heading" id="cmd-title">Viewer commands</h2><span role="status" id="cmd-gate">Checking requests…</span></div>
 <p class="cmd-help" id="cmd-help">Copy a command and paste it into Twitch chat. Only sending it in chat takes action.</p>
 <p class="cmd-help" id="cmd-gate-note"></p>
-<section class="session-rules" aria-label="Request rules">
-  <h3>How requests work</h3>
-  <p>Each stream starts with a fresh queue. We play requests on a first-come, first-served basis.</p>
-  <p>Five albums can wait in the queue. You can have one request at a time. Once your album finishes playing, you can request another. Cancelling a queued request also frees your spot.</p>
-  <p>Requests stay open until the stream ends. Your album may not play during this broadcast.</p>
-  <p>When the stream ends, every unplayed request gets a full refund at its original credit price. Refunded requests don’t count toward playback achievements.</p>
-</section>
+
 
 <div class="cmd-tools"><input type="search" id="cmd-query" placeholder="Search commands, e.g. refund" aria-label="Search commands" autocomplete="off"><button type="button" id="cmd-clear">Clear</button></div>
 <div id="cmd-shortcuts" aria-label="Command categories"></div>
@@ -824,9 +884,21 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 </section>
 <section id="album-page" aria-label="Album details" tabindex="-1" hidden></section>
 <section id="home-page" aria-label="Home" hidden>
+<section id="room-hero" hidden></section><section id="room-next" hidden></section>
   <section class="home-section" id="favorite-section" aria-labelledby="favorite-heading" hidden>
-    <div class="home-section-head"><div><p class="home-eyebrow">On repeat</p><h2 class="home-heading" id="favorite-heading">Bumpkin's Current Favorites</h2></div></div>
+    <p class="home-eyebrow">The Country Bumpkin Presents</p>
+    <h2 id="favorite-heading">Bumpkin’s Current Favorites</h2>
+    <p class="room-artist">Three records I keep coming back to.</p>
     <div id="home-favorites" class="home-grid"></div>
+    <a class="room-btn" href="#records">Browse the collection</a>
+  </section>
+  <section class="home-section" id="played-section" aria-labelledby="played-heading" hidden>
+    <div class="home-section-head">
+      <h2 id="played-heading" class="section-heading" style="margin:0">Recently Played</h2>
+      <a href="#community">Community leaderboards →</a>
+    </div>
+    <ol class="played-list" id="played-list"></ol>
+    <p class="home-caption" id="played-caption"></p>
   </section>
   <section id="rotation-soon" class="home-section" aria-label="Rotation calendar" hidden>
     <div id="soon-out" hidden><p class="home-eyebrow">In the collection</p><h2 class="home-heading">Leaving Soon</h2><div></div><a href="#records">Browse collection →</a></div>
@@ -840,14 +912,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     <div id="home-new" class="home-grid" aria-live="polite"></div>
     <p class="home-caption">Ordered by newest catalogue entries, not verified purchase dates.</p>
   </section>
-  <section class="home-section" id="played-section" aria-labelledby="played-heading" hidden>
-    <div class="home-section-head">
-      <h2 id="played-heading" class="section-heading" style="margin:0">Recently Played</h2>
-      <a href="#community">Community leaderboards →</a>
-    </div>
-    <ol class="played-list" id="played-list"></ol>
-    <p class="home-caption" id="played-caption"></p>
-  </section>
+
   <section class="home-section" aria-labelledby="stats-heading">
     <div class="home-section-head"><div><p class="home-eyebrow">The collection in numbers</p><h2 id="stats-heading" class="section-heading" style="margin:0">On the record</h2></div><a href="#rankings">Explore album rankings →</a></div>
     <div class="home-stats" aria-label="Published collection statistics">
@@ -868,44 +933,20 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 </section>
 <div id="collection-page" hidden>
 
-  <section class="instructions" aria-label="How it works">
+  
 
-    <div class="step">
-      <div class="step-number">01</div>
-      <h3>Check your balance</h3>
-      <p>
-        
-        Use !credits in Twitch chat to check your balance.
-      </p>
-    </div>
 
-    <div class="step">
-      <div class="step-number">02</div>
-      <h3>Pick a record</h3>
-      <p>
-        Browse the collection and copy the request command for your pick.
-      </p>
-    </div>
 
-    <div class="step">
-      <div class="step-number">03</div>
-      <h3>Request a spin</h3>
-      <p>
-        Paste the command into Twitch chat when requests are open.
-      </p>
-    </div>
+  <div id="room-strip" hidden></div>
+<div class="shelf-heading"><h2>The collection</h2>
+<div class="shelf-tabs"><button type="button" data-shelf="all" aria-pressed="true">All records</button><button type="button" data-shelf="favorites" aria-pressed="false">Favorites</button><button type="button" data-shelf="recent" aria-pressed="false">Recently played</button></div></div>
+<details class="session-rules"><summary>How requests work</summary>
 
-  </section>
-
-<section class="session-rules" aria-label="Request rules">
-  <h3>How requests work</h3>
   <p>Each stream starts with a fresh queue. We play requests on a first-come, first-served basis.</p>
   <p>Five albums can wait in the queue. You can have one request at a time. Once your album finishes playing, you can request another. Cancelling a queued request also frees your spot.</p>
   <p>Requests stay open until the stream ends. Your album may not play during this broadcast.</p>
   <p>When the stream ends, every unplayed request gets a full refund at its original credit price. Refunded requests don’t count toward playback achievements.</p>
-</section>
-
-  <h2 class="section-heading">The Record Collection</h2>
+</details>
   <p id="requests-closed" role="status" hidden>Requests are closed. You can still copy commands for later.</p>
   <div class="credit-filter">
     <label for="budget3">What can I spin?</label>
@@ -950,6 +991,34 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     aria-label="Available records">
   </section>
 
+<section class="instructions" aria-label="How it works">
+
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Check your balance</h3>
+      <p>
+        
+        Use !credits in Twitch chat to check your balance.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Pick a record</h3>
+      <p>
+        Browse the collection and copy the request command for your pick.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Request a spin</h3>
+      <p>
+        Paste the command into Twitch chat when requests are open.
+      </p>
+    </div>
+
+  </section>
 </div>
 <section id="archive-page" hidden aria-label="Record archive">
   <p class="home-eyebrow">Out of rotation</p>
@@ -1252,6 +1321,8 @@ function render() {
   input.setAttribute('aria-invalid',String(!valid));
   byId('clear-budget').disabled=valid&&budget==='';
   const matches = records.filter(record => {
+    if(shelfFilter==='favorites'&&!record.favorite)return false;
+    if(shelfFilter==='recent'&&!community?.recent?.includes(record.id))return false;
     if(!valid||budget!==''&&(!record.cost||record.cost>Number(budget)))return false;
     const text = [
       record.id,
@@ -1410,13 +1481,13 @@ async function refreshReturns(){
   const res=await fetch('./rankings.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!res.ok)return;
   const data=await res.json();
-  if(ticket===rankRequest&&Array.isArray(data.archive)){const incoming=readArchive(data.archive);if(JSON.stringify(data.achievements)!==JSON.stringify(badgeData)){readBadges(data.achievements);drawBadges()}
+  if(ticket===rankRequest&&Array.isArray(data.archive)){const incoming=readArchive(data.archive);const fresh=readCommunity(data.community);if(fresh){community=fresh;renderPlayed();if(shelfFilter==='recent')render()}if(JSON.stringify(data.achievements)!==JSON.stringify(badgeData)){readBadges(data.achievements);drawBadges()}
    if(JSON.stringify(incoming)!==JSON.stringify(archiveRows)){
     archiveRows=incoming;renderHome();renderArchive();renderRankings();
    }}
  }catch{}
 }
-function refreshVisible(){if(!document.hidden){refreshDepartures();loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||['#home','#community','#rankings','#achievements'].includes(location.hash))&&rankState==='ready')refreshReturns()}}
+function refreshVisible(){if(!document.hidden){refreshDepartures();loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||['#home','#records','#community','#rankings','#achievements'].includes(location.hash))&&rankState==='ready')refreshReturns()}}
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',refreshVisible);
 window.addEventListener('online',refreshVisible);
@@ -2111,6 +2182,87 @@ function buildCommands(){
 buildCommands()
 
 
+let isBroadcast=false,checkedBroadcast=0,tryingBroadcast=false,lastAttempt=-Infinity,roomSignature='',shelfFilter='all'
+function roomRoute(){return ['','#home','#records','#queue'].includes(location.hash)}
+function broadcastStatus(value){
+ const t=value.trim().toLowerCase()
+ if(t==='the_countrybumpkin is offline'||t==='the_countrybumpkin is offline.')return false
+ if(/^\d+\s+(?:weeks?|days?|hours?|minutes?|seconds?)(?:(?:,\s*|\s+and\s+|\s+)\d+\s+(?:weeks?|days?|hours?|minutes?|seconds?))*\.?$/.test(t))return true
+ return null
+}
+async function checkBroadcast(){
+ if(document.hidden||!roomRoute())return
+ if(Date.now()-checkedBroadcast>360000){isBroadcast=false;paintRoom()}
+ if(tryingBroadcast||Date.now()-lastAttempt<55000)return
+ lastAttempt=Date.now();tryingBroadcast=true
+ try{
+  const res=await fetch('https://decapi.me/twitch/uptime/the_countrybumpkin',{signal:AbortSignal.timeout(9000),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!res.ok)return
+  const status=broadcastStatus(await res.text())
+  if(status===null)return
+  const changed=status!==isBroadcast;checkedBroadcast=Date.now();isBroadcast=status
+  paintRoom()
+  if(status&&changed&&location.hash!=='#queue')refreshLine()
+ }catch{}finally{tryingBroadcast=false}
+}
+function roomLink(text,href,cls=''){
+ const a=node('a',cls,text);a.href=href;return a
+}
+function roomCover(r){
+ const box=node('span','room-art')
+ if(!r?.artwork){box.textContent='♪';return box}
+ const img=node('img');img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>box.textContent='♪';img.src=r.artwork;box.append(img);return box
+}
+function paintRoom(){
+ const x=latestLine,age=Date.now()-x?.at
+ const feed=x&&age>=-60000&&age<720000?x:null
+ const now=feed&&records.find(r=>r.id===feed.now)
+ const home=byId('home-page'),hero=byId('room-hero'),strip=byId('room-strip'),next=byId('room-next')
+ home.classList.toggle('air',isBroadcast)
+ hero.hidden=!isBroadcast;strip.hidden=!isBroadcast;next.hidden=!isBroadcast||!feed
+ const sig=JSON.stringify([isBroadcast,feed,records.map(r=>[r.id,r.album,r.artist,r.artwork])])
+ if(sig===roomSignature)return
+ roomSignature=sig
+ if(!isBroadcast){hero.replaceChildren();strip.replaceChildren();next.replaceChildren();return}
+ const liveLabel=now?'Now playing':'Live on Twitch'
+ const info=node('div','room-copy')
+ info.append(roomLink(liveLabel,'https://www.twitch.tv/the_countrybumpkin','room-kicker'),node('h2','',now?.album||'Gift & Spin'),node('p','room-artist',now?.artist||'Your gifts. Your choice. Our soundtrack.'))
+ const actions=node('div','room-actions')
+ actions.append(roomLink('Browse the collection','#records','room-btn solid'),now?roomLink('Album details',albumPath(now.id),'room-btn'):roomLink('Join the stream','https://www.twitch.tv/the_countrybumpkin','room-btn'))
+ const free=feed?Math.max(0,5-feed.waiting.length):0
+ info.append(actions,node('p','room-meta',!feed?'Check !queue in chat for the latest update.':!feed.open?'Requests closed':free?'Requests open   ·   '+free+' of 5 spots free':'Requests open   ·   Queue full'))
+ const sleeve=node('div','room-sleeve');sleeve.append(node('div','room-disc'))
+ if(now)sleeve.append(roomCover(now));else sleeve.classList.add('bare')
+ hero.replaceChildren(sleeve,info)
+ const desc=node('div');desc.append(node('div','room-kicker',liveLabel),node('div','room-song',now?now.album+' · '+now.artist:'Gift & Spin'))
+ strip.replaceChildren(...(now?[roomCover(now)]:[]),desc,roomLink('Live queue →','#queue'))
+ next.replaceChildren()
+ if(!feed)return
+ const head=node('div','home-section-head')
+ head.append(node('h2','room-h','Up next'),roomLink('View live queue →','#queue'))
+ const list=node('div','room-list')
+ for(const [i,id] of feed.waiting.slice(0,3).entries()){
+  const r=records.find(v=>v.id===id)
+  const row=r?roomLink('',albumPath(id),'room-row'):node('div','room-row')
+  const box=node('div')
+  box.append(node('h3','',id===-1?'Mystery Spin':r?.album||'Album details pending'),node('p','',id===-1?'Revealed at playback':r?.artist||''))
+  row.append(node('em','','0'+(i+1)),id===-1?node('span','room-art','?'):roomCover(r),box)
+  list.append(row)
+ }
+ if(!list.children.length)list.append(node('p','room-meta','The queue is empty.'))
+ next.append(head,list,node('p','room-stamp','Updated '+new Date(feed.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})))
+}
+setInterval(checkBroadcast,60000)
+document.addEventListener('visibilitychange',checkBroadcast)
+window.addEventListener('online',checkBroadcast)
+window.addEventListener('pageshow',checkBroadcast)
+for(const b of document.querySelectorAll('[data-shelf]'))b.onclick=()=>{
+ shelfFilter=b.dataset.shelf
+ for(const t of document.querySelectorAll('[data-shelf]'))t.setAttribute('aria-pressed',String(t===b))
+ render()
+}
+
+
 let latestLine=null,lineRefresh=0,lineKey=''
 function acceptLine(x){
  if(x==null){latestLine=null}
@@ -2118,7 +2270,7 @@ function acceptLine(x){
   (x.now===null||(Number.isSafeInteger(x.now)&&x.now>=0))&&x.waiting.every(id=>Number.isSafeInteger(id)&&id>=-1)){
   if(!latestLine||x.at>=latestLine.at)latestLine=x
  }else latestLine=null
- drawLine()
+ drawLine();paintRoom()
 }
 function drawLine(){
  if(location.hash!=='#queue')return
@@ -2152,7 +2304,8 @@ function drawLine(){
  x.waiting.forEach(entry)
 }
 async function refreshLine(){
- if(document.hidden||location.hash!=='#queue')return
+ if(document.hidden||!roomRoute())return
+ paintRoom();if(location.hash!=='#queue'&&!isBroadcast)return
  drawLine()
  const ticket=++lineRefresh
  try{
@@ -2169,6 +2322,7 @@ window.addEventListener('online',refreshLine)
 
 function showPage(){
   document.title=siteTitle;
+  checkBroadcast();paintRoom();
   const detail=location.hash.startsWith('#album/');
   document.body.classList.toggle('on-album',detail);
   byId('album-page').hidden=!detail;
@@ -2185,7 +2339,7 @@ function showPage(){
   if(page==='achievements'){document.title='Achievements | Gift & Spin';drawBadges()}
   if(page==='community'){document.title='Community | Gift & Spin';renderCommunity();}
   if(page==='archive'){document.title='Archive | Gift & Spin';renderArchive();}
-  if((detail||page==='achievements'||page==='archive'||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
+  if((detail||page==='collection'||page==='achievements'||page==='archive'||page==='community'||page==='home'||page==='rankings')&&rankState==='idle')loadRankings();
   if(page==='home')renderHome(); if(page==='rankings')renderRankings();
 }
 let lastRandomId=null;
@@ -2239,9 +2393,11 @@ function renderSoon(){
  byId('rotation-soon').hidden=byId('soon-out').hidden&&byId('soon-in').hidden;
 }
 function renderHome(){
+ paintRoom();
  renderSoon();
  const picks=[1,2,3].map(n=>records.find(r=>r.favorite===n)).filter(Boolean);
  byId('favorite-section').hidden=!picks.length;
+ byId('favorite-section').querySelector('.room-artist').textContent=picks.length===3?'Three records I keep coming back to.':'Records I keep coming back to.';
  byId('home-favorites').replaceChildren(...picks.map(createAlbumCard));
   renderPlayed();
   renderCommunity();
@@ -2416,7 +2572,7 @@ for(const key of rankFields){
   });
 }
 
-async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;readBadges(data.achievements);archiveRows=readArchive(data.archive);community=readCommunity(data.community);rankingRows=rows;rankState='ready';}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;drawBadges();renderArchive();renderRankings();renderHome();renderAlbum();}}}
+async function loadRankings(){const ticket=++rankRequest;rankState='loading';rankError='';byId('rank-refresh').disabled=true;renderRankings();renderHome();renderAlbum();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('./rankings.json',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('Rankings are temporarily unavailable. Try refreshing.');const data=await response.json();if(data.version!==1||!Array.isArray(data.records))throw Error('Rankings data is unavailable.');const seen=new Set();const rows=[];for(const r of data.records){if(!r||!Number.isSafeInteger(r.ID)||r.ID<=0||seen.has(r.ID)||(r.Personal!==null&&!validTier(r.Personal))||(r.Chat!==null&&!validTier(r.Chat)))throw Error('Invalid rankings data.');seen.add(r.ID);if(!r.Personal&&!r.Chat)continue;rows.push({id:r.ID,updatedOrder:Number.isSafeInteger(r.UpdatedOrder)&&r.UpdatedOrder>0?r.UpdatedOrder:Number.MAX_SAFE_INTEGER,personal:r.Personal,chat:r.Chat,favoriteTrack:typeof r.FavoriteTrack==='string'?r.FavoriteTrack.slice(0,150):'',notes:typeof r.Notes==='string'?r.Notes.slice(0,1500):'',polls:parsePolls(r.Polls)});}if(ticket!==rankRequest)return;readBadges(data.achievements);archiveRows=readArchive(data.archive);community=readCommunity(data.community);rankingRows=rows;rankState='ready';if(shelfFilter==='recent')render();}catch(e){if(ticket!==rankRequest)return;rankError='Rankings are temporarily unavailable. Try refreshing.';rankState='error';}finally{clearTimeout(timer);if(ticket===rankRequest){byId('rank-refresh').disabled=false;drawBadges();renderArchive();renderRankings();renderHome();renderAlbum();}}}
 byId('rank-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});window.addEventListener('hashchange',showPage);showPage();
 
 loadCatalogue();
