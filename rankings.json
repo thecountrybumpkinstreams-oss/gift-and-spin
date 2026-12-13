@@ -1,13 +1,6 @@
 {
     "version":  1,
-    "liveQueue":  {
-                      "at":  1797183323256,
-                      "open":  true,
-                      "now":  null,
-                      "waiting":  [
-
-                                  ]
-                  },
+    "liveQueue":  null,
     "records":  [
                     {
                         "ID":  10,
