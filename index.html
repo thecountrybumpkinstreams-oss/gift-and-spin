@@ -1999,7 +1999,7 @@ function updateCommands(){
  const gate=cmdEl('gate'),ready=commandReady(),closed=records.some(r=>r.closed)
  gate.dataset.state=!ready?'unknown':closed?'closed':'open'
  gate.textContent=!ready?(loading?'Checking requests…':'Request status unavailable'):closed?'Requests closed':'Requests open'
- cmdEl('gate-note').textContent=!ready?'The latest request status and prices could not be confirmed yet.':(closed?'You can copy requests for later and still cancel queued albums. ':'')+'Status reflects the latest published collection. Chat checks the dock before charging.'
+ cmdEl('gate-note').textContent=!ready?'The latest request status and prices could not be confirmed yet.':'';cmdEl('gate-note').hidden=!!ready
  for(const item of commandRows){
   if(!['request','cancel'].includes(item.kind))continue
   const select=item.select,prev=select.value
