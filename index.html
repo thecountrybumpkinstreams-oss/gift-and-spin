@@ -687,6 +687,7 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
   </a>
   <nav class="site-nav" aria-label="Gift &amp; Spin pages">
     <a id="nav-home" href="#home" aria-current="page">Home</a>
+    <a id="nav-queue" href="#queue">Live Queue</a>
     <a id="nav-collection" href="#records">Collection</a>
     <a id="nav-archive" href="#archive">Archive</a>
     <a id="nav-rankings" href="#rankings">Album Rankings</a>
@@ -698,9 +699,42 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
 
 <main>
 <p id="price-alert" role="status" hidden></p>
+<section id="queue-page" aria-labelledby="line-title" hidden>
+<style>
+#queue-page{max-width:800px;margin:auto}
+#queue-page h1{font:normal clamp(32px,5vw,44px) Georgia,serif;margin:0 0 8px}
+#queue-page h2{font:normal 23px Georgia,serif;margin:26px 0 12px;color:var(--accent)}
+#queue-page p{line-height:1.55;margin:6px 0;color:var(--muted)}
+#line-state{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 0;border-block:1px solid var(--border)}
+#line-meter{display:flex;gap:5px}
+#line-meter i{width:25px;height:6px;border-radius:2px;background:var(--border)}
+#line-meter .taken{background:var(--accent)}
+#line-items .line-record{display:flex;align-items:center;gap:16px;padding:12px 0;text-decoration:none;color:var(--text);border-bottom:1px solid var(--border)}
+#line-items a:hover strong{color:var(--accent)}
+#line-items .line-art{flex:none;width:64px;aspect-ratio:1;display:grid;place-items:center;background:#382a20;color:var(--accent);font:32px Georgia;border-radius:5px;overflow:hidden}
+#line-items .line-art img{width:100%;height:100%;object-fit:cover}
+#line-items .playing .line-art{width:clamp(88px,24vw,150px)}
+#line-items strong{font:normal 20px Georgia,serif;overflow-wrap:anywhere}
+#line-items .playing strong{font-size:clamp(22px,4vw,30px)}
+#line-items small{font-size:14px;color:var(--muted);display:block;margin-top:6px;overflow-wrap:anywhere}
+#line-items em{font:normal 14px Georgia;color:var(--accent)}
+#queue-page code{color:var(--accent)}
+</style>
+<h1 id="line-title">Live Queue</h1>
+<p id="line-time"></p>
+<div id="line-state" role="status"><strong id="line-info">Checking the queue…</strong><div id="line-meter" aria-hidden="true"></div></div>
+<div id="line-items"></div>
+<p>Website updates can take a few minutes. Use <code>!queue</code> in chat for the latest order.</p>
+<p><a href="#records">Browse the collection</a> · <a href="#commands">How to request</a></p>
+</section>
+
+
 <section id="commands-page" hidden aria-labelledby="cmd-title">
 <style>
 #commands-page{max-width:940px;margin:auto}
+#commands-page .cmd-entry input{width:100%;box-sizing:border-box;border:1px solid var(--border);background:#211c18;border-radius:5px;color:var(--text);padding:10px;font:inherit}
+#commands-page .cmd-line code{overflow-wrap:anywhere}
+#commands-page .cmd-entry .cmd-note{white-space:normal}
 #commands-page [hidden]{display:none!important}
 #commands-page .cmd-heading,#commands-page .cmd-tools,#commands-page .cmd-line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #cmd-title{margin:0}
@@ -1028,7 +1062,7 @@ function readArchive(items){
   seen.add(row.ID);
   out.push({id:row.ID,artist:String(row.Artist),album:String(row.Album),genre:String(row.Genre||''),year:String(row.Year||''),
     pressing:String(row.Pressing||''),tracklist:String(row.Tracklist||'').slice(0,4000),artwork:safeArtwork(row.Artwork),
-    archived:true,returns:validTime(row.ReturnsAt),leaves:validTime(row.LeavesAt)});
+    archived:true,returns:validTime(row.ReturnsAt),mystery:row.MysteryCredits,leaves:validTime(row.LeavesAt)});
  }
  return out.sort((a,b)=>(a.returns||Infinity)-(b.returns||Infinity)||a.artist.localeCompare(b.artist)||a.album.localeCompare(b.album));
 }
@@ -1341,7 +1375,7 @@ async function loadCatalogue() {
         album,
         genre: String(row.Genre || "").trim(),
         year: String(row.Year??"").trim(),
-        leaves:validTime(row.LeavesAt),returns:validTime(row.ReturnsAt),closed:row.RequestsOpen===false,cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
+        mystery:row.MysteryCredits,leaves:validTime(row.LeavesAt),returns:validTime(row.ReturnsAt),closed:row.RequestsOpen===false,cost:Number.isSafeInteger(row.Credits)&&row.Credits>0&&row.Credits<=100&&/^[a-f0-9]{64}$/.test(row.PriceKey)?row.Credits:null,
       seconds:Number.isSafeInteger(row.RuntimeSeconds)&&row.RuntimeSeconds>0?row.RuntimeSeconds:null,
       tracklist: typeof row.Tracklist==='string'?row.Tracklist.slice(0,4000):'',
         pressing: String(row.Pressing??"").trim(),
@@ -1367,7 +1401,7 @@ async function loadCatalogue() {
     byId('refresh').disabled=false;
   }
   updateCommands();
-  if(changed){updateGenres();render();renderArchive();}
+  if(changed){drawLine();updateGenres();render();renderArchive();}
   if(changed||!loaded){renderRankings();renderHome();renderAlbum();}
 }
 async function refreshReturns(){
@@ -1939,11 +1973,14 @@ const commandSections=[
   ['!giftspin','Get a quick introduction to Gift & Spin. Each gifted subscription earns one credit.'],
   ['!commands','Get a link to this viewer command guide in chat.'],
   ['!albums','Open the record collection to browse albums, prices and IDs.'],
+  ['!give','Send available credits to someone who has spoken in chat. Check the name and amount, then type !give confirm followed by the code from the bot within 60 seconds.','give'],
+  ['!give cancel','Cancel your unconfirmed gift. Completed transfers are final.'],
   ['!credits','Check your available credit balance and how many requests you have queued.']
  ]],
  ['Requests & playback',[
+  ['!mystery','Reserve a random album from the active collection for one flat price. The title stays secret until playback. Use !cancelrequest without an ID to cancel.','mystery'],
   ['!request','Choose a record below. Send its ID in chat when requests are open. The listed credits are reserved automatically.','request'],
-  ['!queue','See what’s coming up in the queue.'],
+  ['!queue','See the latest queue order in chat. The Live Queue tab also shows available spots.'],
   ['!nowplaying','Find out what’s spinning and who requested it.'],
   ['!myrequests','See your own queued albums and their IDs.'],
   ['!cancelrequest','Cancel a queued request for a refund of the original credits, even when requests are closed. If you have only one queued album, you can omit the ID.','cancel']
@@ -1981,7 +2018,16 @@ function setCommand(item){
  const {code,base,button,kind,select,note}=item
  const value=select?.value||''
  let text=base,extra='',disabled=false
- if(kind==='vote'){
+ if(kind==='give'){
+  const to=item.recipient.value.trim().replace(/^@/,'').toLowerCase(),n=item.amount.value
+  disabled=!/^[a-z0-9_]{1,25}$/.test(to)||!/^[1-9][0-9]*$/.test(n)||!Number.isSafeInteger(Number(n))
+  text+=disabled?' @viewer 2':' @'+to+' '+n
+  extra=disabled?'Enter a Twitch username and a whole number of credits.':'Check the gift in chat before confirming.'
+ }else if(kind==='mystery'){
+  const n=records[0]?.mystery
+  disabled=!commandReady()||!Number.isSafeInteger(n)||n<1||n>100||!records.every(r=>r.mystery===n)
+  extra=disabled?'Waiting for the Mystery Spin price.':n+' credit'+(n===1?'':'s')+' · Revealed at playback'
+ }else if(kind==='vote'){
   text+=' '+value
   extra=tierLabels[tierOrder.indexOf(value)]
  }else if(kind){
@@ -2003,6 +2049,7 @@ function updateCommands(){
  gate.textContent=!ready?(loading?'Checking requests…':'Request status unavailable'):closed?'Requests closed':'Requests open'
  cmdEl('gate-note').textContent=!ready?'The latest request status and prices could not be confirmed yet.':'';cmdEl('gate-note').hidden=!!ready
  for(const item of commandRows){
+  if(item.kind==='mystery')setCommand(item)
   if(!['request','cancel'].includes(item.kind))continue
   const select=item.select,prev=select.value
   const eligible=records.filter(r=>item.kind==='cancel'||(ready&&r.cost&&!rotationPending(r))).sort((a,b)=>a.id-b.id)
@@ -2031,7 +2078,14 @@ function buildCommands(){
    const row=node('article','cmd-entry'),line=node('div','cmd-line'),code=node('code','',base),button=node('button','','Copy'),note=node('span','cmd-note')
    button.type='button';line.append(code,button);row.append(line,node('p','',desc))
    const item={base,desc,kind,row,code,button,note}
-   if(kind){
+   if(kind==='give'){
+    for(const k of ['recipient','amount']){
+     const label=node('label','',k==='recipient'?'Twitch username':'Credits')
+     const field=item[k]=node('input');field.type='text';field.maxLength=k==='recipient'?26:16
+     field.placeholder=k==='recipient'?'@viewer':'2';if(k==='amount')field.inputMode='numeric'
+     field.oninput=()=>setCommand(item);label.append(field);row.append(label)
+    }
+   }else if(kind&&kind!=='mystery'){
     const label=node('label','',kind==='vote'?'Voting tier':kind==='cancel'?'Queued album ID from !myrequests':'Album to request')
     const select=node('select');item.select=select;select.id='cmd-'+kind
     if(kind==='vote')for(const [i,tier] of tierOrder.entries())select.add(new Option(tier+' · '+tierLabels[i].split(' — ')[0],tier))
@@ -2057,19 +2111,76 @@ function buildCommands(){
 buildCommands()
 
 
+let latestLine=null,lineRefresh=0,lineKey=''
+function acceptLine(x){
+ if(x==null){latestLine=null}
+ else if(Number.isSafeInteger(x.at)&&typeof x.open==='boolean'&&Array.isArray(x.waiting)&&x.waiting.length<=50&&
+  (x.now===null||(Number.isSafeInteger(x.now)&&x.now>=0))&&x.waiting.every(id=>Number.isSafeInteger(id)&&id>=-1)){
+  if(!latestLine||x.at>=latestLine.at)latestLine=x
+ }else latestLine=null
+ drawLine()
+}
+function drawLine(){
+ if(location.hash!=='#queue')return
+ const x=latestLine,elapsed=Date.now()-x?.at,fresh=x&&elapsed>=-60000&&elapsed<720000
+ const key=JSON.stringify([x,!!fresh,records.map(r=>[r.id,r.album,r.artist,r.artwork])])
+ if(lineKey===key)return
+ lineKey=key
+ const items=byId('line-items'),meter=byId('line-meter'),info=byId('line-info')
+ items.replaceChildren();meter.replaceChildren()
+ byId('line-time').textContent=x?'Updated '+new Date(x.at).toLocaleString():'' 
+ if(!fresh){info.textContent=x?'This queue is out of date. Check chat for the latest.':rankState==='loading'?'Checking the queue…':'No current queue update.';if(rankState==='loading')lineKey='';return}
+ const free=Math.max(0,5-x.waiting.length)
+ info.textContent=(x.open?'Requests open':'Requests closed')+' · '+(free?free+' of 5 spots free':'Queue full')
+ for(let i=0;i<5;i++)meter.append(node('i',i<x.waiting.length?'taken':''))
+ function entry(id,i){
+  const r=records.find(v=>v.id===id),m=id===-1
+  const row=node(r?'a':'div','line-record'+(i===null?' playing':''))
+  if(r)row.href='#album/'+id
+  if(i!==null)row.append(node('em','',String(i+1)))
+  const art=node('span','line-art',m?'?':'♪')
+  if(r?.artwork){const img=node('img');img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>art.textContent='♪';img.src=r.artwork;art.replaceChildren(img)}
+  const text=node('div')
+  text.append(node('strong','',m?'Mystery Spin':r?.album||'Album details unavailable'))
+  if(m||r)text.append(node('small','',m?'Revealed when playback starts':r.artist))
+  row.append(art,text);items.append(row)
+ }
+ items.append(node('h2','','Now playing'))
+ if(x.now===null)items.append(node('p','','Nothing playing right now.'));else entry(x.now,null)
+ items.append(node('h2','','Up next'))
+ if(!x.waiting.length)items.append(node('p','','The queue is empty.'))
+ x.waiting.forEach(entry)
+}
+async function refreshLine(){
+ if(document.hidden||location.hash!=='#queue')return
+ drawLine()
+ const ticket=++lineRefresh
+ try{
+  const res=await fetch('./rankings.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+  if(!res.ok)return
+  const data=await res.json()
+  if(ticket===lineRefresh&&data.version===1)acceptLine(data.liveQueue)
+ }catch{}
+}
+setInterval(refreshLine,30000)
+document.addEventListener('visibilitychange',refreshLine)
+window.addEventListener('online',refreshLine)
+
+
 function showPage(){
   document.title=siteTitle;
   const detail=location.hash.startsWith('#album/');
   document.body.classList.toggle('on-album',detail);
   byId('album-page').hidden=!detail;
-  const page=location.hash==='#commands'?'commands':location.hash==='#achievements'?'achievements':location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
-  for(const name of ['home','collection','archive','rankings','community','achievements','commands']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  const page=location.hash==='#queue'?'queue':location.hash==='#commands'?'commands':location.hash==='#achievements'?'achievements':location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  for(const name of ['home','collection','archive','rankings','community','achievements','commands','queue']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
   if(detail){
     byId('nav-collection').setAttribute('aria-current','location');
     renderAlbum();
     byId('album-page').focus({preventScroll:true});
     window.scrollTo(0,0);
   }
+  if(page==='queue'){document.title='Live Queue | Gift & Spin';refreshLine()}
   if(page==='commands'){document.title='Commands | Gift & Spin';updateCommands()}
   if(page==='achievements'){document.title='Achievements | Gift & Spin';drawBadges()}
   if(page==='community'){document.title='Community | Gift & Spin';renderCommunity();}
