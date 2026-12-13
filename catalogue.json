@@ -1,6 +1,7 @@
 [
     {
         "RuntimeSeconds":  2054,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "2751e1d6802151828ac9dfabf4985bd5d2695e2a3896564bb7d17c1d1853e36a",
         "RequestsOpen":  false,
@@ -19,6 +20,7 @@
     },
     {
         "RuntimeSeconds":  2746,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "56974df87a1c39651d089c3bd1de89e9d093532ecd888830e91b74ade36d8fc7",
         "RequestsOpen":  false,
@@ -37,6 +39,7 @@
     },
     {
         "RuntimeSeconds":  2462,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "4c4a70265a5c798d6995e4ff5d3272bfc7d7a787e9b3b3a4df6dc0d9ef16c5c3",
         "RequestsOpen":  false,
@@ -55,6 +58,7 @@
     },
     {
         "RuntimeSeconds":  3482,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "96d6e5217f771fb0b7795a169bc28941e8977d609abc02a4ad58d10442596ee6",
         "RequestsOpen":  false,
@@ -73,6 +77,7 @@
     },
     {
         "RuntimeSeconds":  3540,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "f9cba10e922c11008a46020c23c9089f0d770bc77e3c35badd27e76eeb17b607",
         "RequestsOpen":  false,
@@ -91,6 +96,7 @@
     },
     {
         "RuntimeSeconds":  926,
+        "MysteryCredits":  4,
         "Credits":  1,
         "PriceKey":  "7670efea22ab0784f1f370d7cca227b60c0b040a78e6f7a48b8e1fed18008f0f",
         "RequestsOpen":  false,
@@ -109,6 +115,7 @@
     },
     {
         "RuntimeSeconds":  1968,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "585cca7e88f6a7a128c56f77b29b69eae333d207a6af49cca375bd5552588ef0",
         "RequestsOpen":  false,
@@ -127,6 +134,7 @@
     },
     {
         "RuntimeSeconds":  1914,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "dadd1905369caa93880529f33c2a71fd40cd934539ff2796bd04836e099c9d48",
         "RequestsOpen":  false,
@@ -145,6 +153,7 @@
     },
     {
         "RuntimeSeconds":  3676,
+        "MysteryCredits":  4,
         "Credits":  5,
         "PriceKey":  "4e6ee0d23670df777fd114e956f52793c2a46e573afb49136c2dfcef2586809f",
         "RequestsOpen":  false,
@@ -163,6 +172,7 @@
     },
     {
         "RuntimeSeconds":  3102,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "b2d6f86ff7820be97a5edb78b18143c75a5c890bf05e7ed9bbb7ddbe978053c6",
         "RequestsOpen":  false,
@@ -181,6 +191,7 @@
     },
     {
         "RuntimeSeconds":  null,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "d78014bcbdd298b43edd4ebf10b7dcf7d8c584fed98cc931fa296e9b6a790e79",
         "RequestsOpen":  false,
@@ -199,6 +210,7 @@
     },
     {
         "RuntimeSeconds":  5411,
+        "MysteryCredits":  4,
         "Credits":  6,
         "PriceKey":  "7ee6d537675b4ac6ef629160ddf2f11b3c6ea6d825cd24e962827dac908660fb",
         "RequestsOpen":  false,
@@ -217,6 +229,7 @@
     },
     {
         "RuntimeSeconds":  2676,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "08bb8fbe01971579a363cee6f7498909577d8b489417b6516af9a0a760f75f6e",
         "RequestsOpen":  false,
@@ -235,6 +248,7 @@
     },
     {
         "RuntimeSeconds":  1907,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "424e910eb1c16ccf0f0adcc4f27dde55d3a577533f69e23363f496101f75c8ec",
         "RequestsOpen":  false,
@@ -253,6 +267,7 @@
     },
     {
         "RuntimeSeconds":  2181,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "42cf3854d4bdc03f722a37e3fa3b88d81fd6bf425211663c80e0a723f6894845",
         "RequestsOpen":  false,
@@ -271,6 +286,7 @@
     },
     {
         "RuntimeSeconds":  4498,
+        "MysteryCredits":  4,
         "Credits":  5,
         "PriceKey":  "fe9820c76e08d8814985342f31e05bfdd9d89d70a3f4755e9ed12cdc49cb0abf",
         "RequestsOpen":  false,
@@ -289,6 +305,7 @@
     },
     {
         "RuntimeSeconds":  4116,
+        "MysteryCredits":  4,
         "Credits":  5,
         "PriceKey":  "9870596c80363675a8ecdfca19c4a41edd80597711f20a65cd2c2c8989c2805a",
         "RequestsOpen":  false,
@@ -307,6 +324,7 @@
     },
     {
         "RuntimeSeconds":  4484,
+        "MysteryCredits":  4,
         "Credits":  5,
         "PriceKey":  "ee5f3357cfc68c32a81cc9954100c4c4f6c3c9a44458a5ea776142327e4f4eca",
         "RequestsOpen":  false,
@@ -325,6 +343,7 @@
     },
     {
         "RuntimeSeconds":  2199,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "287f996f16775a385ca1b2a27a9134c2c870fe81430c5b074a8f5e360fedb045",
         "RequestsOpen":  false,
@@ -343,6 +362,7 @@
     },
     {
         "RuntimeSeconds":  1800,
+        "MysteryCredits":  4,
         "Credits":  2,
         "PriceKey":  "8709ddf16c8492d460b701dbe01ac45e4becd851dfa431ae7250c301b3a11f0d",
         "RequestsOpen":  false,
@@ -361,6 +381,7 @@
     },
     {
         "RuntimeSeconds":  2450,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "3da36dcb3ec0e911bf816a1e99db655d1419e68068ba6605dc9d00bc61a9b878",
         "RequestsOpen":  false,
@@ -379,6 +400,7 @@
     },
     {
         "RuntimeSeconds":  1993,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "c837bbadf4076769aa36f2255f5c214fc22ec45f04981e837f1572d18f804356",
         "RequestsOpen":  false,
@@ -397,6 +419,7 @@
     },
     {
         "RuntimeSeconds":  5147,
+        "MysteryCredits":  4,
         "Credits":  6,
         "PriceKey":  "ec0152c65e5524acb3b0cefa840baaab1c9fd0965b82f8eefdbdcc98a326fa3f",
         "RequestsOpen":  false,
@@ -415,6 +438,7 @@
     },
     {
         "RuntimeSeconds":  2388,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "73442eb6aa7dbf5ec258892270d002d4b8c2dcf677e8fb21905648811a327842",
         "RequestsOpen":  false,
@@ -433,6 +457,7 @@
     },
     {
         "RuntimeSeconds":  2270,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "1b929fb01f1f8edd1834513e7ba974d03782dd5dfdbf44034db08aa1305bd272",
         "RequestsOpen":  false,
@@ -451,6 +476,7 @@
     },
     {
         "RuntimeSeconds":  1765,
+        "MysteryCredits":  4,
         "Credits":  2,
         "PriceKey":  "1b0406090269e304a1c7d83d298a5b3e67d66d38ad6eb377c87beaf9c190ee48",
         "RequestsOpen":  false,
@@ -469,6 +495,7 @@
     },
     {
         "RuntimeSeconds":  2148,
+        "MysteryCredits":  4,
         "Credits":  3,
         "PriceKey":  "fd18de7870c46a3564d39e580191a8d67a4cc7a51c52afd1c94c2a39c7e79199",
         "RequestsOpen":  false,
@@ -487,6 +514,7 @@
     },
     {
         "RuntimeSeconds":  1428,
+        "MysteryCredits":  4,
         "Credits":  2,
         "PriceKey":  "786fc48b3b258594be3e13f5a0ac69737267154ba96b9dd1825cd0075657bdb1",
         "RequestsOpen":  false,
@@ -505,6 +533,7 @@
     },
     {
         "RuntimeSeconds":  2841,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "43560937526f8f2f08efee532b2eb24d0f22638faeefb201f399f60661dddd78",
         "RequestsOpen":  false,
@@ -523,6 +552,7 @@
     },
     {
         "RuntimeSeconds":  3261,
+        "MysteryCredits":  4,
         "Credits":  4,
         "PriceKey":  "b5dece6e8ef5a1a544a6afd7cf12fefde23d23240978d77c97be911e83b2248e",
         "RequestsOpen":  false,
@@ -541,6 +571,7 @@
     },
     {
         "RuntimeSeconds":  4200,
+        "MysteryCredits":  4,
         "Credits":  5,
         "PriceKey":  "13ee2a908603703c4ae148deabbaf620aae2518ff6a6004890a929107d4235b9",
         "RequestsOpen":  false,
