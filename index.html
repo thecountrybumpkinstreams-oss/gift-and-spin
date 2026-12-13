@@ -687,11 +687,56 @@ a.board-row:hover strong,a.board-row:focus-visible strong{color:var(--accent);te
     <a id="nav-rankings" href="#rankings">Album Rankings</a>
     <a id="nav-community" href="#community">Community</a>
     <a id="nav-achievements" href="#achievements">Achievements</a>
+    <a id="nav-commands" href="#commands">Commands</a>
   </nav>
 </header>
 
 <main>
 <p id="price-alert" role="status" hidden></p>
+<section id="commands-page" hidden aria-labelledby="cmd-title">
+<style>
+#commands-page{max-width:940px;margin:auto}
+#commands-page [hidden]{display:none!important}
+#commands-page .cmd-heading,#commands-page .cmd-tools,#commands-page .cmd-line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#cmd-title{margin:0}
+#cmd-gate{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--muted)}
+#cmd-gate::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#cmd-gate[data-state=open]{color:#92c79a}
+#cmd-gate[data-state=closed]{color:var(--accent)}
+#commands-page p{line-height:1.55}
+#commands-page .cmd-tools{margin:22px 0 14px}
+#commands-page .cmd-tools input{flex:1 1 220px;min-width:0}
+#commands-page .cmd-tools button{width:auto}
+#cmd-shortcuts{display:flex;flex-wrap:wrap;gap:6px 16px}
+#cmd-shortcuts a{color:var(--accent);font-size:14px;text-underline-offset:4px;padding:6px 0}
+#commands-page .cmd-section{margin-top:30px;scroll-margin-top:20px}
+#commands-page h3{font:normal 25px Georgia,serif;margin:0 0 12px}
+#commands-page .cmd-items{border:1px solid var(--border);border-radius:12px;background:var(--panel);overflow:hidden}
+#commands-page .cmd-entry{padding:16px 20px}
+#commands-page .cmd-entry+.cmd-entry{border-top:1px solid var(--border)}
+#commands-page .cmd-entry p{margin:3px 0 0;color:var(--muted);font-size:15px}
+#commands-page .cmd-line{flex-wrap:nowrap}
+#commands-page .cmd-line code{font:600 16px/1.45 Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}
+#commands-page .cmd-line button{flex:none;width:auto;font-size:13px;min-height:40px;padding:8px 16px}
+#commands-page .cmd-entry label{display:block;color:var(--text);font-size:14px;margin-top:14px}
+#commands-page .cmd-entry select{display:block;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;margin:6px 0}
+#commands-page .cmd-note{display:block;color:var(--accent);font-size:14px;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
+#commands-page .cmd-note:empty{display:none}
+#commands-page .cmd-help{color:var(--muted);font-size:14px;margin:14px 0 0}
+#commands-page .cmd-help a{color:var(--accent)}
+@media(max-width:540px){#commands-page .cmd-entry{padding:14px}#commands-page .cmd-line{gap:6px}#commands-page .cmd-line code{font-size:14px}#commands-page .cmd-line button{padding:8px 12px}#commands-page .cmd-tools{gap:8px}#commands-page .cmd-tools input{flex-basis:130px}}
+</style>
+<p class="home-eyebrow">Gift &amp; Spin · Chat guide</p>
+<div class="cmd-heading"><h2 class="home-heading" id="cmd-title">Viewer commands</h2><span role="status" id="cmd-gate">Checking requests…</span></div>
+<p class="cmd-help" id="cmd-help">Copy a command and paste it into Twitch chat. Only sending it in chat takes action.</p>
+<p class="cmd-help" id="cmd-gate-note"></p>
+<div class="cmd-tools"><input type="search" id="cmd-query" placeholder="Search commands, e.g. refund" aria-label="Search commands" autocomplete="off"><button type="button" id="cmd-clear">Clear</button></div>
+<div id="cmd-shortcuts" aria-label="Command categories"></div>
+<p id="cmd-count" class="cmd-help" role="status"></p>
+<div id="cmd-groups"></div>
+<p class="cmd-help">Find album IDs in the <a href="#records">collection</a> or explore <a href="#achievements">achievements</a>.</p>
+</section>
+
 <section id="achievements-page" hidden aria-labelledby="badge-heading">
 <style>
 #achievements-page{max-width:1080px;margin:auto}
@@ -1002,7 +1047,7 @@ function watchDepartures(){
 }
 function refreshDepartures(){
  if(nextExpiry&&nextExpiry<=Date.now()){
-  render();renderRankings();renderHome();renderAlbum();
+  render();renderRankings();renderHome();renderAlbum();updateCommands();
  }
  watchDepartures();
 }
@@ -1300,6 +1345,7 @@ async function loadCatalogue() {
     loading=false;
     byId('refresh').disabled=false;
   }
+  updateCommands();
   if(changed){updateGenres();render();renderArchive();}
   if(changed||!loaded){renderRankings();renderHome();renderAlbum();}
 }
@@ -1867,19 +1913,143 @@ byId('badge-refresh').onclick=()=>loadRankings()
 for(const dir of ['next','prev'])byId('badge-'+dir).onclick=()=>{badgePage+=dir==='next'?1:-1;drawBadges();byId('badge-count').scrollIntoView()}
 
 
+const commandSections=[
+ ['Getting started',[
+  ['!giftspin','Get a quick introduction to Gift & Spin. Each gifted subscription earns one credit.'],
+  ['!commands','Get a link to this viewer command guide in chat.'],
+  ['!albums','Open the record collection to browse albums, prices and IDs.'],
+  ['!credits','Check your available credit balance and how many requests you have queued.']
+ ]],
+ ['Requests & playback',[
+  ['!request','Choose a record below. Send its ID in chat when requests are open. The listed credits are reserved automatically.','request'],
+  ['!queue','See what’s coming up in the queue.'],
+  ['!nowplaying','Find out what’s spinning and who requested it.'],
+  ['!myrequests','See your own queued albums and their IDs.'],
+  ['!cancelrequest','Cancel a queued request for a refund of the original credits, even when requests are closed. If you have only one queued album, you can omit the ID.','cancel']
+ ]],
+ ['Voting',[
+  ['!vote','During a ranking poll, choose a tier and send your vote. Vote again to change it before the poll ends. In a tiebreaker, choose a tied tier.','vote']
+ ]],
+ ['Achievements & privacy',[
+  ['!achievements','List badges you’ve earned. Use the Achievements tab for the full badge guide.'],
+  ['!progress','Check your played requests, completed poll participation and next request milestone.'],
+  ['!badges','Another way to see your earned badges.'],
+  ['!badges private','Hide your name and badges from the website after the next sync and silence automatic badge announcements. Use this before participating to stay off the site. Earlier public versions can retain names.'],
+  ['!badges public','Show your earned badges on the website again after the next sync.']
+ ]]
+]
+const commandRows=[],commandGroups=[]
+const cmdEl=id=>byId('cmd-'+id)
+function filterCommands(){
+ const query=cmdEl('query').value.toLowerCase().trim().split(/\s+/)
+ let count=0
+ for(const group of commandGroups){
+  let shown=0
+  for(const item of group.rows){
+   const content=[item.base,item.code.textContent,item.desc,group.title,item.note.textContent].join(' ').toLowerCase()
+   item.row.hidden=!query.every(q=>content.includes(q))
+   if(!item.row.hidden)shown++
+  }
+  group.section.hidden=group.jump.hidden=!shown
+  count+=shown
+ }
+ cmdEl('count').textContent=count?(count===commandRows.length?count+' viewer commands':count+' of '+commandRows.length+' commands'):'No matches. Try “credits”, “vote” or “refund”.'
+}
+function commandReady(){return loaded&&byId('price-alert').hidden&&records.length>0}
+function setCommand(item){
+ const {code,base,button,kind,select,note}=item
+ const value=select?.value||''
+ let text=base,extra='',disabled=false
+ if(kind==='vote'){
+  text+=' '+value
+  extra=tierLabels[tierOrder.indexOf(value)]
+ }else if(kind){
+  const r=records.find(x=>String(x.id)===value)
+  if(kind==='request'){
+   disabled=!commandReady()||!r||!r.cost||rotationPending(r)
+   text+=disabled?' ID':' '+value
+   if(!disabled)extra=r.artist+' — '+r.album+' · '+r.cost+(r.cost===1?' credit':' credits')
+   else extra=!commandReady()?'Waiting for current prices.':select.options.length>1?'Choose an album to copy its request.':'No priced albums available.'
+  }else if(r){text+=' '+value;extra=r.artist+' — '+r.album}
+ }
+ code.textContent=text;button.disabled=disabled;note.textContent=extra
+ button.setAttribute('aria-label','Copy '+text)
+}
+function updateCommands(){
+ if(location.hash!=='#commands')return
+ const gate=cmdEl('gate'),ready=commandReady(),closed=records.some(r=>r.closed)
+ gate.dataset.state=!ready?'unknown':closed?'closed':'open'
+ gate.textContent=!ready?(loading?'Checking requests…':'Request status unavailable'):closed?'Requests closed':'Requests open'
+ cmdEl('gate-note').textContent=!ready?'The latest request status and prices could not be confirmed yet.':(closed?'You can copy requests for later and still cancel queued albums. ':'')+'Status reflects the latest published collection. Chat checks the dock before charging.'
+ for(const item of commandRows){
+  if(!['request','cancel'].includes(item.kind))continue
+  const select=item.select,prev=select.value
+  const eligible=records.filter(r=>item.kind==='cancel'||(ready&&r.cost&&!rotationPending(r))).sort((a,b)=>a.id-b.id)
+  const signature=JSON.stringify(eligible.map(r=>[r.id,r.artist,r.album,r.cost]))
+  if(signature!==item.signature){
+   item.signature=signature
+   select.replaceChildren(new Option(item.kind==='request'?'Choose an album…':'Only one queued · No ID needed',''),...eligible.map(r=>new Option('#'+r.id+' · '+r.album+' — '+r.artist+(item.kind==='request'?' · '+r.cost+' cr':''),r.id)))
+   if(eligible.some(r=>String(r.id)===prev))select.value=prev
+   select.disabled=!eligible.length
+  }
+  setCommand(item)
+ }
+ filterCommands()
+}
+function buildCommands(){
+ for(const [title,items] of commandSections){
+  const section=node('section','cmd-section'),jump=node('a','',title),list=node('div','cmd-items')
+  section.id='cmd-section-'+commandGroups.length
+  jump.href='#commands'
+  jump.onclick=e=>{e.preventDefault();section.scrollIntoView({block:'start'});section.focus({preventScroll:true})}
+  section.tabIndex=-1
+  section.append(node('h3','',title),list)
+  cmdEl('shortcuts').append(jump);cmdEl('groups').append(section)
+  const group={title,section,jump,rows:[]};commandGroups.push(group)
+  for(const [base,desc,kind] of items){
+   const row=node('article','cmd-entry'),line=node('div','cmd-line'),code=node('code','',base),button=node('button','','Copy'),note=node('span','cmd-note')
+   button.type='button';line.append(code,button);row.append(line,node('p','',desc))
+   const item={base,desc,kind,row,code,button,note}
+   if(kind){
+    const label=node('label','',kind==='vote'?'Voting tier':kind==='cancel'?'Queued album ID from !myrequests':'Album to request')
+    const select=node('select');item.select=select;select.id='cmd-'+kind
+    if(kind==='vote')for(const [i,tier] of tierOrder.entries())select.add(new Option(tier+' · '+tierLabels[i].split(' — ')[0],tier))
+    label.append(select);row.append(label)
+    select.onchange=()=>setCommand(item)
+   }
+   note.setAttribute('aria-live','polite');row.append(note);list.append(row)
+   button.onclick=async()=>{
+    if(kind==='request'){
+     const r=records.find(x=>String(x.id)===item.select.value)
+     if(!commandReady()||!r?.cost||rotationPending(r)){updateCommands();showToast('Choose a currently available album.');return}
+    }
+    const text=code.textContent
+    try{await navigator.clipboard.writeText(text);showToast('Copied '+text+(kind==='request'&&records.some(r=>r.closed)?' for later. Requests are closed.':' · Paste into Twitch chat.'))}
+    catch{window.prompt('Copy this command for Twitch chat',text)}
+   }
+   commandRows.push(item);group.rows.push(item);setCommand(item)
+  }
+ }
+ cmdEl('query').oninput=filterCommands
+ cmdEl('clear').onclick=()=>{cmdEl('query').value='';filterCommands();cmdEl('query').focus()}
+}
+buildCommands()
+
+
 function showPage(){
   document.title=siteTitle;
   const detail=location.hash.startsWith('#album/');
   document.body.classList.toggle('on-album',detail);
   byId('album-page').hidden=!detail;
-  const page=location.hash==='#achievements'?'achievements':location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
-  for(const name of ['home','collection','archive','rankings','community','achievements']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  const page=location.hash==='#commands'?'commands':location.hash==='#achievements'?'achievements':location.hash==='#archive'?'archive':location.hash==='#community'?'community':detail?'album':location.hash==='#rankings'?'rankings':location.hash==='#records'?'collection':'home';
+  for(const name of ['home','collection','archive','rankings','community','achievements','commands']){const active=name===page;byId(name+'-page').hidden=!active;const link=byId('nav-'+name);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
   if(detail){
     byId('nav-collection').setAttribute('aria-current','location');
     renderAlbum();
     byId('album-page').focus({preventScroll:true});
     window.scrollTo(0,0);
   }
+  if(page==='commands'){document.title='Commands | Gift & Spin';updateCommands()}
   if(page==='achievements'){document.title='Achievements | Gift & Spin';drawBadges()}
   if(page==='community'){document.title='Community | Gift & Spin';renderCommunity();}
   if(page==='archive'){document.title='Archive | Gift & Spin';renderArchive();}
