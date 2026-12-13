@@ -918,7 +918,8 @@ function rotationLabel(r){
   add('Returns',r.returns);
   if(r.returns&&r.leaves>r.returns)add('Leaves rotation',r.leaves);
  }else{
-  add('Leaves rotation',r.leaves);
+  if(rotationPending(r))wrap.append(node('strong','','Rotation pending · unavailable'));
+  else add('Leaves rotation',r.leaves);
   add('Returns',r.returns);
  }
  return wrap;
@@ -938,6 +939,10 @@ function archivedOnly(){
  const active=new Set(records.map(r=>r.id));
  return archiveRows.filter(r=>!active.has(r.id));
 }
+// Active data takes precedence during the gap between the two feed updates.
+function historyById(){
+ return new Map([...archiveRows,...records].map(r=>[r.id,r]));
+}
 function renderArchive(){
  const text=byId('archive-search').value.trim().toLowerCase();
  const items=archivedOnly().filter(r=>[r.id,r.album,r.artist,r.genre].join(' ').toLowerCase().includes(text));
@@ -956,6 +961,20 @@ for(const dir of ['prev','next'])byId('archive-'+dir).onclick=()=>{
  archivePage+=dir==='next'?1:-1;renderArchive();byId('archive-status').scrollIntoView();
 };
 
+function rotationPending(r){return !!r.leaves&&Date.now()>=r.leaves}
+let expiryTimer, nextExpiry=0;
+function watchDepartures(){
+ clearTimeout(expiryTimer);
+ const now=Date.now();
+ nextExpiry=records.reduce((t,r)=>r.leaves>now&&(!t||r.leaves<t)?r.leaves:t,0);
+ if(nextExpiry)expiryTimer=setTimeout(refreshDepartures,Math.min(nextExpiry-now,2147483647));
+}
+function refreshDepartures(){
+ if(nextExpiry&&nextExpiry<=Date.now()){
+  render();renderRankings();renderHome();renderAlbum();
+ }
+ watchDepartures();
+}
 function requestButton(r){
   if(r.archived||!r.cost||(r.leaves&&Date.now()>=r.leaves))return null;
   const button=node('button','request-button','Copy !request '+r.id);
@@ -978,7 +997,7 @@ function requestButton(r){
   return button;
 }
 function priceLine(r){
-  if(r.archived)return rotationLabel(r);
+  if(r.archived||rotationPending(r))return rotationLabel(r);
   const line=node('span','record-price'+(r.cost?'':' pending'));
   line.append(node('strong','',r.cost?r.cost+(r.cost===1?' credit':' credits'):'Price pending'));
   if(r.seconds){
@@ -1238,7 +1257,7 @@ async function loadCatalogue() {
     byId('requests-closed').hidden=!updated.some(r=>r.closed);
     byId('price-alert').hidden=true;
     changed=!loaded||JSON.stringify(updated)!==JSON.stringify(records);
-    if(changed){records=updated;loaded=true;}
+    if(changed){records=updated;loaded=true;watchDepartures();}
   } catch {
     const notice=byId('price-alert');
     notice.textContent=loaded?'Showing the last saved collection. Prices may be out of date. Retrying automatically.':'The collection is unavailable. Retrying automatically.';
@@ -1259,10 +1278,13 @@ async function refreshReturns(){
   const res=await fetch('./rankings.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!res.ok)return;
   const data=await res.json();
-  if(ticket===rankRequest&&Array.isArray(data.archive)){archiveRows=readArchive(data.archive);renderSoon();renderArchive()}
+  if(ticket===rankRequest&&Array.isArray(data.archive)){const incoming=readArchive(data.archive);
+   if(JSON.stringify(incoming)!==JSON.stringify(archiveRows)){
+    archiveRows=incoming;renderHome();renderArchive();renderRankings();
+   }}
  }catch{}
 }
-function refreshVisible(){if(!document.hidden){loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||location.hash==='#home')&&rankState==='ready')refreshReturns()}}
+function refreshVisible(){if(!document.hidden){refreshDepartures();loadCatalogue();if((location.hash==='#archive'||location.hash.startsWith('#album/'))&&rankState!=='loading')loadRankings();else if((!location.hash||['#home','#community','#rankings'].includes(location.hash))&&rankState==='ready')refreshReturns()}}
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',refreshVisible);
 window.addEventListener('online',refreshVisible);
@@ -1318,7 +1340,7 @@ function renderCommunity(){
     stat.append(node('strong','',value),node('span','',label));summary.append(stat);
   }
   out.append(summary);
-  const catalogue=new Map(records.map(r=>[r.id,r]));
+  const catalogue=historyById();
   const albums=c.albums.filter(a=>catalogue.has(a.id)).map(a=>({...a,r:catalogue.get(a.id)}));
   const artists=new Map(),genres=new Map();
   let linked=0;
@@ -1351,7 +1373,7 @@ function renderCommunity(){
       cover.setAttribute('aria-hidden','true');
       const meta=node('div');
       const title=isArtist?(a.label||r.artist):r.album;
-      const detail=isArtist?a.count+(a.count===1?' album':' albums'):r.artist;
+      const detail=isArtist?a.count+(a.count===1?' album':' albums'):r.artist+(r.archived?' · Archived':'');
       const meter=node('span','board-meter'),fill=node('i');
       fill.style.width=(100*a[metric]/rows[0][metric])+'%';
       meter.append(fill);
@@ -1797,7 +1819,7 @@ function renderPlayed(){
   list.replaceChildren();
   if(!loaded||loading||rankState!=='ready'||!community?.spins||!Array.isArray(community.recent))return;
   const eligible=new Set(community.albums.filter(a=>a.spins>0).map(a=>a.id));
-  const catalogue=new Map(records.map(r=>[r.id,r]));
+  const catalogue=historyById();
   for(const id of community.recent){
     const r=catalogue.get(id);
     if(!r||!eligible.delete(id))continue;
@@ -1855,7 +1877,7 @@ function renderHome(){
   byId('acquired-heading').parentElement.querySelector('.home-lead').textContent=dated.length?'The latest records with a known acquisition date.':'The latest additions by catalogue number.';
   const latest=(dated.length?dated:[...records].sort((a,b)=>b.id-a.id)).slice(0,4);for(const [i,r] of latest.entries()){const card=createAlbumCard(r);if(i===0 && dated.length)card.querySelector('.artwork').append(node('span','home-newest','Newest'));out.append(card);}}
   const ready=loaded&&!loading;
-  const ids=new Set(records.map(r=>r.id));
+  const ids=historyById();
   const ranks=rankingRows.filter(r=>ids.has(r.id));
   setStat('records',ready?records.length:null);
   setStat('artists',ready?new Set(records.map(r=>r.artist.trim().toLowerCase())).size:null);
@@ -1867,7 +1889,7 @@ function renderHome(){
   if(!ready){byId('home-random-result').replaceChildren(node('div','empty','Your next discovery is waiting.'));}
 }
 function showRandom(r){const card=createAlbumCard(r);card.classList.add('home-random-card');byId('home-random-result').replaceChildren(card);}
-byId('home-random').addEventListener('click',()=>{if(!loaded||!records.length)return;const options=records.length>1?records.filter(r=>r.id!==lastRandomId):records;const r=options[Math.floor(Math.random()*options.length)];lastRandomId=r.id;showRandom(r);});
+byId('home-random').addEventListener('click',()=>{if(!loaded||!records.length)return;const active=records.filter(r=>!rotationPending(r));if(!active.length)return;const options=active.length>1?active.filter(r=>r.id!==lastRandomId):active;const r=options[Math.floor(Math.random()*options.length)];lastRandomId=r.id;showRandom(r);});
 byId('home-refresh').addEventListener('click',()=>{loadCatalogue();loadRankings();});
 function rankValue(t){const i=tierOrder.indexOf(t);return i<0?99:i;}
 
@@ -1960,7 +1982,7 @@ function renderRankings(){
   rankPager(0);
   if(rankState==='idle'||rankState==='loading'||loading){status.textContent='Loading rankings…';return}
   if(rankState==='error'||!loaded){status.textContent=rankError||'The collection is unavailable. Try refreshing.';return}
-  const byAlbum=new Map(records.map(r=>[r.id,r]));
+  const byAlbum=historyById();
   const joined=rankingRows.filter(r=>byAlbum.has(r.id)&&(rankView==='all'||r[rankView]))
     .map(r=>({...byAlbum.get(r.id),...r}));
   const genres=[...new Set(joined.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
