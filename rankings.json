@@ -153,5 +153,90 @@
                   },
     "archive":  [
 
-                ]
+                ],
+    "achievements":  {
+                         "enabled":  false,
+                         "catalog":  [
+                                         {
+                                             "id":  "first",
+                                             "name":  "First Spin",
+                                             "tier":  "Bronze",
+                                             "description":  "Have your first request played.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "favorite",
+                                             "name":  "Fan Favorite",
+                                             "tier":  "Silver",
+                                             "description":  "Have a current Bumpkin favorite played.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "vault",
+                                             "name":  "From the Vault",
+                                             "tier":  "Silver",
+                                             "description":  "Play a request within seven days of its return.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "regular",
+                                             "name":  "Regular Listener",
+                                             "tier":  "Silver",
+                                             "description":  "Have 10 requests played.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "genres",
+                                             "name":  "Genre Explorer",
+                                             "tier":  "Gold",
+                                             "description":  "Play requests from five genres.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "artist",
+                                             "name":  "Artist Appreciation",
+                                             "tier":  "Gold",
+                                             "description":  "Play five different albums by one artist.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "veteran",
+                                             "name":  "Vinyl Veteran",
+                                             "tier":  "Gold",
+                                             "description":  "Have 25 requests played.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "legend",
+                                             "name":  "Legendary Listener",
+                                             "tier":  "Platinum",
+                                             "description":  "Have 100 requests played.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "collection",
+                                             "name":  "Completionist",
+                                             "tier":  "Holographic",
+                                             "description":  "Have every album in the active collection played by request.",
+                                             "kind":  "Requests"
+                                         },
+                                         {
+                                             "id":  "vote",
+                                             "name":  "First Vote",
+                                             "tier":  "Bronze",
+                                             "description":  "Vote in a completed album poll.",
+                                             "kind":  "Voting"
+                                         },
+                                         {
+                                             "id":  "jury",
+                                             "name":  "Listening Jury",
+                                             "tier":  "Silver",
+                                             "description":  "Vote in 10 completed album polls.",
+                                             "kind":  "Voting"
+                                         }
+                                     ],
+                         "people":  [
+
+                                    ]
+                     }
 }
