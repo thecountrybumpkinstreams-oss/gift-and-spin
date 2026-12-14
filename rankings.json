@@ -1,7 +1,7 @@
 {
     "version":  1,
     "liveQueue":  {
-                      "at":  1797268601962,
+                      "at":  1797268972995,
                       "open":  false,
                       "now":  30,
                       "waiting":  [
@@ -111,51 +111,11 @@
                 ],
     "community":  {
                       "asOf":  "2026-12-14",
-                      "spins":  12,
-                      "picks":  3,
+                      "spins":  1,
+                      "picks":  0,
                       "gifts":  0,
-                      "seconds":  5083,
+                      "seconds":  9,
                       "albums":  [
-                                     {
-                                         "id":  1,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  4,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  6,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  7,
-                                         "spins":  2,
-                                         "picks":  1
-                                     },
-                                     {
-                                         "id":  9,
-                                         "spins":  2,
-                                         "picks":  2
-                                     },
-                                     {
-                                         "id":  10,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  26,
-                                         "spins":  1,
-                                         "picks":  0
-                                     },
-                                     {
-                                         "id":  29,
-                                         "spins":  2,
-                                         "picks":  0
-                                     },
                                      {
                                          "id":  30,
                                          "spins":  1,
@@ -163,10 +123,7 @@
                                      }
                                  ],
                       "recent":  [
-                                     30,
-                                     29,
-                                     10,
-                                     7
+                                     30
                                  ]
                   },
     "archive":  [
