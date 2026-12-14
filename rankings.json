@@ -11,7 +11,7 @@
     "records":  [
                     {
                         "ID":  7,
-                        "UpdatedOrder":  2,
+                        "UpdatedOrder":  3,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -22,7 +22,7 @@
                     },
                     {
                         "ID":  10,
-                        "UpdatedOrder":  10,
+                        "UpdatedOrder":  11,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Sullivan Street",
@@ -33,7 +33,7 @@
                     },
                     {
                         "ID":  14,
-                        "UpdatedOrder":  8,
+                        "UpdatedOrder":  9,
                         "Personal":  "C",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -44,7 +44,7 @@
                     },
                     {
                         "ID":  16,
-                        "UpdatedOrder":  6,
+                        "UpdatedOrder":  7,
                         "Personal":  "B",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -55,7 +55,7 @@
                     },
                     {
                         "ID":  17,
-                        "UpdatedOrder":  1,
+                        "UpdatedOrder":  2,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -65,8 +65,19 @@
                                   ]
                     },
                     {
+                        "ID":  18,
+                        "UpdatedOrder":  1,
+                        "Personal":  "B",
+                        "Chat":  null,
+                        "FavoriteTrack":  "",
+                        "Notes":  "",
+                        "Polls":  [
+
+                                  ]
+                    },
+                    {
                         "ID":  23,
-                        "UpdatedOrder":  9,
+                        "UpdatedOrder":  10,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Ribbon In The Sky",
@@ -77,7 +88,7 @@
                     },
                     {
                         "ID":  26,
-                        "UpdatedOrder":  7,
+                        "UpdatedOrder":  8,
                         "Personal":  "A",
                         "Chat":  null,
                         "FavoriteTrack":  "Coming Down (Live)",
@@ -88,7 +99,7 @@
                     },
                     {
                         "ID":  27,
-                        "UpdatedOrder":  3,
+                        "UpdatedOrder":  4,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Never Alone",
@@ -99,7 +110,7 @@
                     },
                     {
                         "ID":  30,
-                        "UpdatedOrder":  5,
+                        "UpdatedOrder":  6,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -110,7 +121,7 @@
                     },
                     {
                         "ID":  31,
-                        "UpdatedOrder":  4,
+                        "UpdatedOrder":  5,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Open Arms",
@@ -125,7 +136,7 @@
                       "spins":  2,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  1263,
+                      "seconds":  1293,
                       "albums":  [
                                      {
                                          "id":  7,
