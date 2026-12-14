@@ -1,9 +1,9 @@
 {
     "version":  1,
     "liveQueue":  {
-                      "at":  1797269334067,
+                      "at":  1797269556758,
                       "open":  false,
-                      "now":  30,
+                      "now":  7,
                       "waiting":  [
 
                                   ]
@@ -111,11 +111,16 @@
                 ],
     "community":  {
                       "asOf":  "2026-12-14",
-                      "spins":  1,
+                      "spins":  2,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  385,
+                      "seconds":  587,
                       "albums":  [
+                                     {
+                                         "id":  7,
+                                         "spins":  1,
+                                         "picks":  0
+                                     },
                                      {
                                          "id":  30,
                                          "spins":  1,
@@ -123,6 +128,7 @@
                                      }
                                  ],
                       "recent":  [
+                                     7,
                                      30
                                  ]
                   },
