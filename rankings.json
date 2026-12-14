@@ -11,8 +11,8 @@
     "records":  [
                     {
                         "ID":  7,
-                        "UpdatedOrder":  1,
-                        "Personal":  "A",
+                        "UpdatedOrder":  2,
+                        "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
                         "Notes":  "",
@@ -33,7 +33,7 @@
                     },
                     {
                         "ID":  14,
-                        "UpdatedOrder":  7,
+                        "UpdatedOrder":  8,
                         "Personal":  "C",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -44,7 +44,7 @@
                     },
                     {
                         "ID":  16,
-                        "UpdatedOrder":  5,
+                        "UpdatedOrder":  6,
                         "Personal":  "B",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -55,7 +55,7 @@
                     },
                     {
                         "ID":  17,
-                        "UpdatedOrder":  8,
+                        "UpdatedOrder":  1,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -77,7 +77,7 @@
                     },
                     {
                         "ID":  26,
-                        "UpdatedOrder":  6,
+                        "UpdatedOrder":  7,
                         "Personal":  "A",
                         "Chat":  null,
                         "FavoriteTrack":  "Coming Down (Live)",
@@ -88,7 +88,7 @@
                     },
                     {
                         "ID":  27,
-                        "UpdatedOrder":  2,
+                        "UpdatedOrder":  3,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Never Alone",
@@ -99,7 +99,7 @@
                     },
                     {
                         "ID":  30,
-                        "UpdatedOrder":  4,
+                        "UpdatedOrder":  5,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -110,7 +110,7 @@
                     },
                     {
                         "ID":  31,
-                        "UpdatedOrder":  3,
+                        "UpdatedOrder":  4,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Open Arms",
@@ -125,7 +125,7 @@
                       "spins":  2,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  1068,
+                      "seconds":  1263,
                       "albums":  [
                                      {
                                          "id":  7,
