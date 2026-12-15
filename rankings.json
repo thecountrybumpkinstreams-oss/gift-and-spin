@@ -3,8 +3,41 @@
     "liveQueue":  null,
     "records":  [
                     {
+                        "ID":  1,
+                        "UpdatedOrder":  1,
+                        "Personal":  null,
+                        "Chat":  "A",
+                        "FavoriteTrack":  "",
+                        "Notes":  "",
+                        "Polls":  [
+                                      {
+                                          "CompletedAt":  "2026-12-15T02:42:20.2230000+00:00",
+                                          "Status":  "complete",
+                                          "Winner":  "A",
+                                          "Choices":  [
+                                                          "S",
+                                                          "A",
+                                                          "B",
+                                                          "C",
+                                                          "D",
+                                                          "F"
+                                                      ],
+                                          "Counts":  {
+                                                         "S":  0,
+                                                         "A":  1,
+                                                         "B":  0,
+                                                         "C":  0,
+                                                         "D":  0,
+                                                         "F":  0
+                                                     },
+                                          "Total":  1,
+                                          "Tiebreaker":  false
+                                      }
+                                  ]
+                    },
+                    {
                         "ID":  7,
-                        "UpdatedOrder":  3,
+                        "UpdatedOrder":  4,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -15,7 +48,7 @@
                     },
                     {
                         "ID":  10,
-                        "UpdatedOrder":  11,
+                        "UpdatedOrder":  12,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Sullivan Street",
@@ -26,7 +59,7 @@
                     },
                     {
                         "ID":  14,
-                        "UpdatedOrder":  9,
+                        "UpdatedOrder":  10,
                         "Personal":  "C",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -37,7 +70,7 @@
                     },
                     {
                         "ID":  16,
-                        "UpdatedOrder":  7,
+                        "UpdatedOrder":  8,
                         "Personal":  "B",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -48,7 +81,7 @@
                     },
                     {
                         "ID":  17,
-                        "UpdatedOrder":  2,
+                        "UpdatedOrder":  3,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -59,7 +92,7 @@
                     },
                     {
                         "ID":  18,
-                        "UpdatedOrder":  1,
+                        "UpdatedOrder":  2,
                         "Personal":  "B",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -70,7 +103,7 @@
                     },
                     {
                         "ID":  23,
-                        "UpdatedOrder":  10,
+                        "UpdatedOrder":  11,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Ribbon In The Sky",
@@ -81,7 +114,7 @@
                     },
                     {
                         "ID":  26,
-                        "UpdatedOrder":  8,
+                        "UpdatedOrder":  9,
                         "Personal":  "A",
                         "Chat":  null,
                         "FavoriteTrack":  "Coming Down (Live)",
@@ -92,7 +125,7 @@
                     },
                     {
                         "ID":  27,
-                        "UpdatedOrder":  4,
+                        "UpdatedOrder":  5,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Never Alone",
@@ -103,7 +136,7 @@
                     },
                     {
                         "ID":  30,
-                        "UpdatedOrder":  6,
+                        "UpdatedOrder":  7,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "",
@@ -114,7 +147,7 @@
                     },
                     {
                         "ID":  31,
-                        "UpdatedOrder":  5,
+                        "UpdatedOrder":  6,
                         "Personal":  "S",
                         "Chat":  null,
                         "FavoriteTrack":  "Open Arms",
@@ -235,7 +268,8 @@
                                         {
                                             "name":  "the_countrybumpkin",
                                             "badges":  [
-                                                           "first"
+                                                           "first",
+                                                           "vote"
                                                        ]
                                         }
                                     ]
