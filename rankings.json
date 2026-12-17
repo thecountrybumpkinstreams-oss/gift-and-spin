@@ -1,7 +1,7 @@
 {
     "version":  1,
     "liveQueue":  {
-                      "at":  1797485555390,
+                      "at":  1797485915904,
                       "open":  false,
                       "now":  30,
                       "waiting":  [
@@ -169,7 +169,7 @@
                       "spins":  5,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  1632,
+                      "seconds":  1993,
                       "albums":  [
                                      {
                                          "id":  7,
