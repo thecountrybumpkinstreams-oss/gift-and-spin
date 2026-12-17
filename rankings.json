@@ -1,13 +1,6 @@
 {
     "version":  1,
-    "liveQueue":  {
-                      "at":  1797486276385,
-                      "open":  false,
-                      "now":  30,
-                      "waiting":  [
-
-                                  ]
-                  },
+    "liveQueue":  null,
     "records":  [
                     {
                         "ID":  1,
@@ -169,7 +162,7 @@
                       "spins":  5,
                       "picks":  0,
                       "gifts":  0,
-                      "seconds":  2353,
+                      "seconds":  2429,
                       "albums":  [
                                      {
                                          "id":  7,
