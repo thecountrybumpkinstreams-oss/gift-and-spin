@@ -530,5 +530,24 @@
         "Pressing":  "Standard Black Vinyl",
         "Tracklist":  "",
         "RecentOrder":  0
+    },
+    {
+        "RuntimeSeconds":  null,
+        "MysteryCredits":  4,
+        "Credits":  null,
+        "PriceKey":  "2a752c6bdb3d7dfbce2e517b1474e8f7a556ebdb1bde05ac07af38de922a160e",
+        "RequestsOpen":  false,
+        "LeavesAt":  0,
+        "ReturnsAt":  0,
+        "FavoriteOrder":  0,
+        "ID":  32,
+        "Artist":  "Garth Brooks",
+        "Album":  "Double Live",
+        "Genre":  "Country",
+        "Artwork":  "",
+        "Year":  "1998",
+        "Pressing":  "",
+        "Tracklist":  "",
+        "RecentOrder":  1
     }
 ]
