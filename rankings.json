@@ -158,7 +158,7 @@
                     }
                 ],
     "community":  {
-                      "asOf":  "2026-12-17",
+                      "asOf":  "2026-12-22",
                       "spins":  10,
                       "picks":  0,
                       "gifts":  0,
@@ -213,7 +213,42 @@
                                  ]
                   },
     "archive":  [
-
+                    {
+                        "ID":  7,
+                        "Artist":  "Buffalo Springfield",
+                        "Album":  "Buffalo Springfield Again",
+                        "Artwork":  "https://i.ebayimg.com/images/g/HUcAAOSwufdin-AF/s-l1600.jpg",
+                        "Genre":  "Folk Rock",
+                        "Year":  "",
+                        "Pressing":  "",
+                        "Tracklist":  "",
+                        "ReturnsAt":  0,
+                        "LeavesAt":  0
+                    },
+                    {
+                        "ID":  14,
+                        "Artist":  "Elvis Presley",
+                        "Album":  "Blue Hawaii",
+                        "Artwork":  "https://cdn-images.dzcdn.net/images/cover/3e8340db19da127887bea45cc6cec0ef/1200x1200-000000-80-0-0.jpg",
+                        "Genre":  "Rock \u0026 Roll",
+                        "Year":  "",
+                        "Pressing":  "",
+                        "Tracklist":  "",
+                        "ReturnsAt":  0,
+                        "LeavesAt":  0
+                    },
+                    {
+                        "ID":  16,
+                        "Artist":  "John Williams",
+                        "Album":  "Star Wars — Original Soundtrack",
+                        "Artwork":  "https://i.etsystatic.com/20229189/r/il/76205a/6540971677/il_fullxfull.6540971677_e24u.jpg",
+                        "Genre":  "Film Score",
+                        "Year":  "",
+                        "Pressing":  "Original Pressing",
+                        "Tracklist":  "",
+                        "ReturnsAt":  0,
+                        "LeavesAt":  0
+                    }
                 ],
     "achievements":  {
                          "enabled":  true,
