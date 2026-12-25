@@ -551,10 +551,10 @@
         "RecentOrder":  2
     },
     {
-        "RuntimeSeconds":  null,
+        "RuntimeSeconds":  3773,
         "MysteryCredits":  4,
-        "Credits":  null,
-        "PriceKey":  "5f84eefdf15363fa381923213160527fb095e54d3b3d4d92fd31500ae0eef163",
+        "Credits":  5,
+        "PriceKey":  "941674befd8e635ce50e17a63cac2b241120f50fe910c43c81827859892bfc10",
         "RequestsOpen":  false,
         "LeavesAt":  0,
         "ReturnsAt":  0,
