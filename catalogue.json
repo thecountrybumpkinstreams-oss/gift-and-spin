@@ -548,6 +548,25 @@
         "Year":  "",
         "Pressing":  "",
         "Tracklist":  "",
+        "RecentOrder":  2
+    },
+    {
+        "RuntimeSeconds":  null,
+        "MysteryCredits":  4,
+        "Credits":  null,
+        "PriceKey":  "5f84eefdf15363fa381923213160527fb095e54d3b3d4d92fd31500ae0eef163",
+        "RequestsOpen":  false,
+        "LeavesAt":  0,
+        "ReturnsAt":  0,
+        "FavoriteOrder":  0,
+        "ID":  33,
+        "Artist":  "Bob Seger \u0026 The Silver Bullet Band",
+        "Album":  "Greatest Hits",
+        "Genre":  "Classic rock / Heartland roc",
+        "Artwork":  "https://coverartarchive.org/release/8c0cb3ad-4d2c-4a85-8ea3-80f6227a90f6/front-500",
+        "Year":  "1994",
+        "Pressing":  "",
+        "Tracklist":  "",
         "RecentOrder":  1
     }
 ]
